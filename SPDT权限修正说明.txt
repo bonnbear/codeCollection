@@ -1,0 +1,428 @@
+对，按你的需求，当前代码还没有完全实现。需要修正以下逻辑：
+
+1. 总览 overall 下，SPDT 下拉框只显示 view === true 的部门。
+2. 当前产业没有任何 view === true 的部门时：
+    * SPDT 下拉框返回空数组，不显示“全部”。
+    * department 设置为空字符串。
+    * 页面展示“无权限”，不是“暂无数据”。
+3. All 的权限判断必须根据部门权限，不能再使用产业自身的 view。
+4. 你粘贴的代码中有大量重复声明，必须删除，否则会出现 Identifier has already been declared。
+
+1. 修改 loading
+
+将：
+
+<div id="app-container" v-loading="isLoadingMore">
+
+替换为：
+
+<div
+  id="app-container"
+  v-loading="loading || isInitialLoading || isLoadingMore"
+>
+
+这样初始化产业权限时，不会先闪一下“无权限”。
+
+⸻
+
+2. 修改页面状态判断
+
+把你当前整个：
+
+<div class="card-content" style="overflow: auto; height: 100%">
+  <template v-if="hasPermission && filteredCards.length">
+    ...
+  </template>
+  <template v-else-if="!hasPermission && filteredCards.length">
+    ...
+  </template>
+  <template v-else>
+    ...
+  </template>
+</div>
+
+替换为下面这段：
+
+<div class="card-content" style="overflow: auto; height: 100%">
+  <!-- 无权限优先判断 -->
+  <template v-if="!isInitialLoading && !hasPermission">
+    <div
+      style="
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: white;
+      "
+    >
+      <div class="tips">
+        <img src="@/assets/img/nopermission.png" alt="" />
+        {{ $t('viewSelect.nopermission') }}
+      </div>
+    </div>
+  </template>
+  <!-- 有权限并且存在项目数据 -->
+  <template v-else-if="hasPermission && filteredCards.length">
+    <template v-if="activeTab === 'overall'">
+      <CollapsibleCard
+        v-for="(card, index) in filteredCards"
+        :key="card.id"
+        :title="card.title"
+        :content="card"
+        :items="card.items"
+        :default-expanded="true"
+        :style="{
+          marginBottom:
+            index === filteredCards.length - 1 ? '0' : '12px',
+        }"
+        :jumpFn="jumpFn"
+      />
+      <div v-if="hasMore" class="load-more-container">
+        <div ref="loadMoreTrigger"></div>
+        <div v-if="isLoadingMore" class="loading-indicator">
+          {{
+            locale === 'en-US'
+              ? 'Loading more items...'
+              : '正在加载更多项目...'
+          }}
+        </div>
+      </div>
+    </template>
+    <template v-else>
+      <myResponsibility :content="filteredCards?.[0]" />
+    </template>
+  </template>
+  <!-- 有权限但接口没有返回项目 -->
+  <template v-else-if="!isInitialLoading">
+    <div
+      style="
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: white;
+      "
+    >
+      <div class="no-data">
+        <div class="tips">
+          <img src="@/assets/img/nodata.png" alt="" />
+          {{ $t('common.NoData') }}
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
+
+你原来这里的问题
+
+原代码是：
+
+<template v-else-if="!hasPermission && filteredCards.length">
+
+当没有权限时，通常：
+
+filteredCards.length === 0
+
+因此不会进入无权限分支，而是进入最后的“暂无数据”。
+
+现在改成优先判断：
+
+<template v-if="!isInitialLoading && !hasPermission">
+
+就能正确显示无权限页。
+
+⸻
+
+3. 修改 SPDT 下拉列表
+
+将当前的 departmentList 完整替换为：
+
+/**
+ * SPDT/SDT/PDT 部门下拉列表
+ *
+ * overall：
+ * 1. 只显示 view === true 的部门
+ * 2. 有权限部门时才显示“全部”
+ * 3. 没有任何有权限部门时返回空数组
+ *
+ * myVersion：
+ * 目前保留原逻辑，显示当前产业下所有部门。
+ * 具体选中权限仍由 resolveDepartmentId 控制。
+ */
+const departmentList = computed(() => {
+  const curIndustry = getCurrentIndustry();
+  const children = getIndustryChildren(curIndustry);
+  const formatDept = (item) => {
+    const prefix = item.typename ? `[${item.typename}]` : '';
+    return {
+      ...item,
+      cn: `${prefix}${item.cn ?? ''}`,
+      en: `${prefix}${item.en ?? item.cn ?? ''}`,
+    };
+  };
+  if (activeTab.value === 'overall') {
+    const permittedChildren = children
+      .filter((item) => hasDeptPermission(item))
+      .map(formatDept);
+    /**
+     * 当前产业下没有任何 view === true 的部门：
+     * 1. 不显示 All
+     * 2. 下拉列表为空
+     * 3. resolveDepartmentId 会把 department 设置为空
+     * 4. hasPermission 会返回 false
+     */
+    if (permittedChildren.length === 0) {
+      return [];
+    }
+    return [
+      {
+        id: ALL_DEPT_ID,
+        cn: '全部',
+        en: 'All',
+        view: true,
+      },
+      ...permittedChildren,
+    ];
+  }
+  return children.map(formatDept);
+});
+
+这样在总览下，例如后端返回：
+
+[
+  {
+    id: 'dept1',
+    cn: 'SPDT 1',
+    view: false,
+  },
+  {
+    id: 'dept2',
+    cn: 'SPDT 2',
+    view: true,
+  },
+  {
+    id: 'dept3',
+    cn: 'SPDT 3',
+    view: false,
+  },
+]
+
+下拉框只会显示：
+
+全部
+SPDT 2
+
+如果全部都是：
+
+view: false
+
+那么：
+
+departmentList.value
+
+就是：
+
+[]
+
+⸻
+
+4. 修改总览权限判断
+
+将当前 hasPermission 完整替换为：
+
+/**
+ * 当前选中的产业和部门是否有查看权限
+ */
+const hasPermission = computed(() => {
+  const curIndustry = getCurrentIndustry();
+  if (!curIndustry) {
+    return false;
+  }
+  if (activeTab.value === 'overall') {
+    /**
+     * 总览选择“全部”时：
+     * 必须至少存在一个 view === true 的部门。
+     *
+     * 不能使用 hasIndustryPermission，
+     * 因为产业自身 view === true，
+     * 不代表下面一定有可查看的 SPDT。
+     */
+    if (department.value === ALL_DEPT_ID) {
+      return hasAnyPermittedDept(curIndustry);
+    }
+    /**
+     * department 为空，说明当前产业下面
+     * 没有任何 view === true 的部门。
+     */
+    if (!department.value) {
+      return false;
+    }
+    const dept = getIndustryChildren(curIndustry).find(
+      (item) => item.id === department.value,
+    );
+    return hasDeptPermission(dept);
+  }
+  if (activeTab.value === 'myVersion') {
+    if (!department.value) {
+      return false;
+    }
+    const dept = getIndustryChildren(curIndustry).find(
+      (item) => item.id === department.value,
+    );
+    return hasDeptPermission(dept);
+  }
+  return false;
+});
+
+原来的问题
+
+原来总览选择 All 时使用：
+
+return hasIndustryPermission(curIndustry);
+
+而这个方法是：
+
+function hasIndustryPermission(industryNode) {
+  return industryNode?.view === true || hasAnyPermittedDept(industryNode);
+}
+
+这会产生一种错误情况：
+
+{
+  id: 'industry1',
+  view: true,
+  children: [
+    { id: 'dept1', view: false },
+    { id: 'dept2', view: false },
+  ],
+}
+
+虽然没有任何可查看的 SPDT，但因为产业：
+
+industryNode.view === true
+
+最终仍然被判断为有权限。
+
+修改后，总览权限完全根据部门判断：
+
+hasAnyPermittedDept(curIndustry)
+
+⸻
+
+5. 修改统计看板权限
+
+建议把：
+
+const isShowRepDashboard = () => {
+  if (activeTab.value !== 'overall') {
+    return false;
+  }
+  return industryList.value.some((item) =>
+    hasIndustryPermission(item),
+  );
+};
+
+替换为：
+
+/**
+ * 统计看板入口：
+ * 只有总览模式下，并且至少有一个产业下面
+ * 存在 view === true 的部门时才显示。
+ */
+const isShowRepDashboard = () => {
+  if (activeTab.value !== 'overall') {
+    return false;
+  }
+  return industryList.value.some((item) =>
+    hasAnyPermittedDept(item),
+  );
+};
+
+否则可能出现：
+
+* 所有 SPDT 都没有权限；
+* 页面显示无权限；
+* 但统计看板按钮仍然显示。
+
+⸻
+
+6. resolveDepartmentId 不需要再改
+
+你现在这里的顺序是正确的：
+
+if (permittedChildren.length === 0) {
+  return '';
+}
+
+它发生在设置 All 之前：
+
+if (tabName === 'overall') {
+  if (preferredDeptId === ALL_DEPT_ID) {
+    return ALL_DEPT_ID;
+  }
+  if (initial && !preferredDeptId) {
+    return ALL_DEPT_ID;
+  }
+}
+
+因此当前产业没有权限部门时，最终一定返回：
+
+''
+
+不会错误地选择 All。
+
+⸻
+
+7. 必须删除重复代码
+
+你提供的代码从第二个：
+
+async function refreshIndustryAndSelection(
+
+开始，又重复声明了一遍以下内容：
+
+refreshIndustryAndSelection
+fetchProjectByDept
+buildDeptQueue
+loadNextBatchForAll
+loadSingleDepartment
+setupObserverForAll
+reloadCardsByCurrentSelection
+runWithSelectionLock
+departmentList
+hasPermission
+filteredCards
+watch(activeTab)
+
+其中这些属于 const 重复声明：
+
+const departmentList = computed(...)
+const hasPermission = computed(...)
+const filteredCards = computed(...)
+
+会直接导致编译错误：
+
+Identifier 'departmentList' has already been declared
+Identifier 'hasPermission' has already been declared
+Identifier 'filteredCards' has already been declared
+
+最终脚本中每个方法、每个 computed、每个 watch 都只能保留一份。
+
+⸻
+
+最终行为
+
+修改后，总览 Tab 的行为是：
+
+当前产业部门权限	SPDT 下拉框	department	页面
+有一个或多个 view === true	全部 + 有权限部门	All 或具体部门	加载项目
+所有部门 view !== true	空列表	''	无权限页面
+有权限但项目接口返回空	正常显示权限部门	有值	暂无数据
+选择具体无权限部门	自动切换第一个有权限部门	修正后的部门 ID	加载项目
+
+核心区别是：
+
+没有部门权限 => 无权限
+有部门权限但没有项目 => 暂无数据
