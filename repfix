@@ -1,4 +1,4 @@
-下面是按你这个逻辑整理后的完整 <script setup> 部分。
+下面是按你这个逻辑整理后的模板修改和完整 <script setup> 部分。
 
 核心规则已经改成：
 
@@ -6,8 +6,93 @@
 * 优先保留原 department
 * 如果原 department 在当前产业下没有权限，则找当前产业下第一个有权限部门
 * 如果当前产业下面部门都没权限，department 就置空，不切到别的产业
+* overall 下 SPDT 下拉框只显示 view === true 的部门
+* 当前产业没有任何有权限部门时，不显示 All，并展示“无权限”
+* overall 的 All 权限和统计看板入口都只根据部门权限判断
 * 不再随便切产业
 * 修掉了你原来代码里的 name === 'myVersion' 未定义问题
+* 每个方法、computed 和 watch 都只保留一份，避免重复声明
+
+模板中把 app-container 的 loading 改成：
+
+<div
+  id="app-container"
+  v-loading="loading || isInitialLoading || isLoadingMore"
+>
+
+card-content 的页面状态改成无权限优先：
+
+<div class="card-content" style="overflow: auto; height: 100%">
+  <!-- 无权限优先判断 -->
+  <template v-if="!isInitialLoading && !hasPermission">
+    <div
+      style="
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: white;
+      "
+    >
+      <div class="tips">
+        <img src="@/assets/img/nopermission.png" alt="" />
+        {{ $t('viewSelect.nopermission') }}
+      </div>
+    </div>
+  </template>
+  <!-- 有权限并且存在项目数据 -->
+  <template v-else-if="hasPermission && filteredCards.length">
+    <template v-if="activeTab === 'overall'">
+      <CollapsibleCard
+        v-for="(card, index) in filteredCards"
+        :key="card.id"
+        :title="card.title"
+        :content="card"
+        :items="card.items"
+        :default-expanded="true"
+        :style="{
+          marginBottom:
+            index === filteredCards.length - 1 ? '0' : '12px',
+        }"
+        :jumpFn="jumpFn"
+      />
+      <div v-if="hasMore" class="load-more-container">
+        <div ref="loadMoreTrigger"></div>
+        <div v-if="isLoadingMore" class="loading-indicator">
+          {{
+            locale === 'en-US'
+              ? 'Loading more items...'
+              : '正在加载更多项目...'
+          }}
+        </div>
+      </div>
+    </template>
+    <template v-else>
+      <myResponsibility :content="filteredCards?.[0]" />
+    </template>
+  </template>
+  <!-- 有权限但接口没有返回项目 -->
+  <template v-else-if="!isInitialLoading">
+    <div
+      style="
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: white;
+      "
+    >
+      <div class="no-data">
+        <div class="tips">
+          <img src="@/assets/img/nodata.png" alt="" />
+          {{ $t('common.NoData') }}
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
 
 <script setup>
 import {
@@ -514,32 +599,35 @@ async function runWithSelectionLock(fn) {
   }
 }
 /**
- * 部门列表
+ * SPDT/SDT/PDT 部门下拉列表
  *
  * overall：
- * - 显示 All
- * - 显示当前产业下所有部门
+ * 1. 只显示 view === true 的部门
+ * 2. 有权限部门时才显示“全部”
+ * 3. 没有任何有权限部门时返回空数组
  *
  * myVersion：
- * - 不显示 All
- * - 显示当前产业下所有部门
- *
- * 注意：
- * 是否可选的最终逻辑由 resolveDepartmentId 控制。
- * 如果你希望 UI 上也隐藏无权限部门，可以在这里 filter view === true。
+ * 目前保留原逻辑，显示当前产业下所有部门。
+ * 具体选中权限仍由 resolveDepartmentId 控制。
  */
 const departmentList = computed(() => {
   const curIndustry = getCurrentIndustry();
-  let children = getIndustryChildren(curIndustry);
-  children = children.map((item) => {
+  const children = getIndustryChildren(curIndustry);
+  const formatDept = (item) => {
     const prefix = item.typename ? `[${item.typename}]` : '';
     return {
       ...item,
       cn: `${prefix}${item.cn ?? ''}`,
       en: `${prefix}${item.en ?? item.cn ?? ''}`,
     };
-  });
+  };
   if (activeTab.value === 'overall') {
+    const permittedChildren = children
+      .filter((item) => hasDeptPermission(item))
+      .map(formatDept);
+    if (permittedChildren.length === 0) {
+      return [];
+    }
     return [
       {
         id: ALL_DEPT_ID,
@@ -547,13 +635,13 @@ const departmentList = computed(() => {
         en: 'All',
         view: true,
       },
-      ...children,
+      ...permittedChildren,
     ];
   }
-  return children;
+  return children.map(formatDept);
 });
 /**
- * 当前是否有权限
+ * 当前选中的产业和部门是否有查看权限
  */
 const hasPermission = computed(() => {
   const curIndustry = getCurrentIndustry();
@@ -562,7 +650,7 @@ const hasPermission = computed(() => {
   }
   if (activeTab.value === 'overall') {
     if (department.value === ALL_DEPT_ID) {
-      return hasIndustryPermission(curIndustry);
+      return hasAnyPermittedDept(curIndustry);
     }
     if (!department.value) {
       return false;
@@ -685,13 +773,14 @@ watch(department, async (newDept) => {
 /**
  * 统计看板入口显示逻辑
  *
- * overall 下，只要存在任意有权限产业，就显示统计看板入口。
+ * 只有 overall 模式下，并且至少有一个产业下面
+ * 存在 view === true 的部门时才显示统计看板入口。
  */
 const isShowRepDashboard = () => {
   if (activeTab.value !== 'overall') {
     return false;
   }
-  return industryList.value.some((item) => hasIndustryPermission(item));
+  return industryList.value.some((item) => hasAnyPermittedDept(item));
 };
 /**
  * 打开统计看板
