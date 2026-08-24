@@ -36,8 +36,10 @@ node bin/mark-vue-script-void-by-files.js ranges.json --backup
 ## 行为
 
 - 只处理 `.vue` 文件。
-- template 脚本只处理顶层 `<template>` 内容，不处理 `script` / `style`。
-- template 脚本跳过空行、注释行、结束标签、已经带 `data-mark-xxxxxxxx` 的行。
+- template 脚本只处理顶层 HTML `<template>` 内容，不处理 `script` / `style`、`src` 外链模板或 Pug 等非 HTML 模板。
+- template 脚本按开始标签扫描并保持原行数、换行符和排版；支持多行标签及同一行多个标签。
+- 内层结构性 `<template v-if>` / `<template v-else>` / `<template v-for>` 本身不加属性，其中的真实元素仍会标记，不会破坏 `v-else` 邻接关系。
+- template 脚本跳过注释、插值表达式、raw-text 元素内容、结束标签，以及已经带 `data-mark-xxxxxxxx` 的单个标签。
 - script 脚本只处理顶层 `<script>` / `<script setup>` 内容，不处理 `template` / `style`。
 - script 脚本会跳过 directive 和 import，支持多行 import，在完整语句结束后尽量插入多个 void。
 - script 脚本会处理函数、方法、普通代码块内部的安全语句边界；避免插进 import、未闭合函数参数、数组字面量、多行链式调用和 `else/catch/finally/while` 续接位置。
