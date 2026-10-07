@@ -1,0 +1,240 @@
+{
+  "source": "https://app.notion.com/p/3f24ec8269b481b79129c3bd7f60e55b?pvs=204",
+  "export_date": "2026-10-07",
+  "chapters": [
+    {
+      "title": "01. 市场数据与价格基础",
+      "path": "chapters/01-market-data-and-returns.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481d98afded876f361aac?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "02. 风险与绩效指标",
+      "path": "chapters/02-risk-and-performance.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481149b40f2c66077694a?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "03. Alpha、Beta 与 Benchmark",
+      "path": "chapters/03-alpha-beta-benchmark.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481a8aeb5f4ecdabc3b67?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "04. Signal：交易信号",
+      "path": "chapters/04-signals.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4819fa26cf4687a77f263?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "05. Position 与 Position Sizing",
+      "path": "chapters/05-position-sizing.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4815ea691ddcf2966bebe?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "06. Long、Short 与 Market Neutral",
+      "path": "chapters/06-long-short-neutrality.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4819c8d3ecf8adfe7b2f5?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "07. CTA / Trend Following",
+      "path": "chapters/07-cta-trend-following.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481298375f44f7c55b81c?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "08. Mean Reversion：均值回归",
+      "path": "chapters/08-mean-reversion.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48145b725c1384c970dbc?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "09. Factor：因子",
+      "path": "chapters/09-factors.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481d19848ee4c85207673?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "10. Multi-Factor：多因子",
+      "path": "chapters/10-multi-factor.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4818cb1efe1a033ec4186?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "11. Statistical Arbitrage：统计套利",
+      "path": "chapters/11-statistical-arbitrage.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48160a0b2fc81287bacfc?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "12. Arbitrage：套利",
+      "path": "chapters/12-arbitrage.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4812681c9ef6126fc9473?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "13. Cross-Sectional 与 Time-Series",
+      "path": "chapters/13-cross-sectional-time-series.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481b1bdc2c6db460dd956?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "14. Correlation 与 Covariance",
+      "path": "chapters/14-correlation-covariance.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4815e9d0bf55a6c9babf3?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "15. Portfolio：组合构建",
+      "path": "chapters/15-portfolio.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481df8d4bd218e602289f?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "16. Risk Parity：风险平价",
+      "path": "chapters/16-risk-parity.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48157b7ded8380f5f1095?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "17. Volatility Targeting",
+      "path": "chapters/17-volatility-targeting.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48161a0c8d05483c7d097?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "18. Backtesting：回测",
+      "path": "chapters/18-backtesting.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481568660cbdf21c0f277?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "19. 回测最重要的偏差",
+      "path": "chapters/19-backtest-biases.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481bc8e75f08934af9eae?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "20. In-Sample / Out-of-Sample",
+      "path": "chapters/20-in-sample-out-of-sample.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48106ac10c1ec9a5453d6?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "21. Walk-Forward Analysis",
+      "path": "chapters/21-walk-forward.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48172bb24cbd89e78d362?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "22. Transaction Cost",
+      "path": "chapters/22-transaction-cost.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48100b3d0e8bc3d11c0c5?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "23. Slippage",
+      "path": "chapters/23-slippage.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4813e9218c35cf71f9882?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "24. Liquidity 与 Capacity",
+      "path": "chapters/24-liquidity-capacity.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481c19350fdfa114fa289?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "25. Market Impact",
+      "path": "chapters/25-market-impact.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481528f98f0ad1093402d?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "26. Execution：交易执行",
+      "path": "chapters/26-execution.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4815a891fdc0f55c77191?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "27. Futures：期货",
+      "path": "chapters/27-futures.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481268221fb86d4c8352a?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "28. Carry",
+      "path": "chapters/28-carry.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48195b0b7ef190edda170?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "29. Options：期权",
+      "path": "chapters/29-options.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48152951fdde2eb25221a?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "30. 时间序列",
+      "path": "chapters/30-time-series.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481c6870bf80d045309c8?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "31. Cointegration：协整",
+      "path": "chapters/31-cointegration.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48171bb6efdf914770a3a?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "32. Regression：回归",
+      "path": "chapters/32-regression.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4813591a0f476183563e5?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "33. Machine Learning",
+      "path": "chapters/33-machine-learning.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4814f97b3fd80d5305e40?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "34. Feature Engineering",
+      "path": "chapters/34-feature-engineering.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4810ba1d9cf1dfd4f2377?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "35. Alternative Data",
+      "path": "chapters/35-alternative-data.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b48195985ad52ed018fc5f?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "36. 整体量化研究链路",
+      "path": "chapters/36-research-workflow.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481da9ac1c7f55caa5b4d?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "37. 初学者优先掌握的 25 个概念",
+      "path": "chapters/37-beginner-checklist.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b481cfb630fe98048692e6?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "38. 推荐学习顺序",
+      "path": "chapters/38-learning-roadmap.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4815490e2dc2434e1495d?pvs=204",
+      "notion_last_edited_at": null
+    },
+    {
+      "title": "39. 推荐第一个完整项目",
+      "path": "chapters/39-first-project.md",
+      "notion_url": "https://app.notion.com/p/3f24ec8269b4812d9ed5de6f0a697e05?pvs=204",
+      "notion_last_edited_at": null
+    }
+  ]
+}
