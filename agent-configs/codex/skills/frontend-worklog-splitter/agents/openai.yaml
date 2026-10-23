@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端工作日志拆分"
+  short_description: "将 US、DTS 与完成进度按日期拆分为前端工作日志"
+  default_prompt: "使用 $frontend-worklog-splitter 将以下 US、DTS 和前端进度按日期拆分为工作日志。"

@@ -12,7 +12,7 @@ agent-configs/
 │   └── skills/             # 25 个 skill
 ├── codex/
 │   ├── config.toml         # 脱敏配置（MCP: notion/codegraph）
-│   └── skills/             # 11 个 skill
+│   └── skills/             # 12 个 skill
 └── openclaw/
     └── openclaw.json       # 脱敏配置（providers/agents/skills/gateway）
 ```
@@ -27,7 +27,7 @@ vercel-cli-with-tokens · vercel-composition-patterns · vercel-react-best-pract
 vercel-react-native-skills · web-artifacts-builder · web-design-guidelines · webapp-testing · xlsx
 
 ### Codex (`codex/skills/`)
-aspnet-core · doc · element-plus-vue3 · gh-address-comments · gh-fix-ci · image-to-ui-skill ·
+aspnet-core · doc · element-plus-vue3 · frontend-worklog-splitter · gh-address-comments · gh-fix-ci · image-to-ui-skill ·
 notion-knowledge-capture · notion-meeting-intelligence · notion-research-documentation ·
 notion-spec-to-implementation · openclaw-opencode-model-config
 
