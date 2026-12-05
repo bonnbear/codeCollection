@@ -146,6 +146,121 @@ const html = "<section></section>";
   );
 }
 
+function testTemplateHandlesVElseAndNestedTemplateBlocks() {
+  const tmpDir = makeTmpDir();
+  const vueText = `<template>
+  <section>
+    <div v-if="show">yes</div>
+    <div v-else>no</div>
+    <template v-if="nested">
+      <span>nested</span>
+    </template>
+    <template v-else>
+      <strong>fallback</strong>
+    </template>
+    <footer>after nested templates</footer>
+  </section>
+</template>
+`;
+
+  const filePath = writeFixture(tmpDir, "src/App.vue", vueText);
+  writeFixture(tmpDir, "ranges.json", JSON.stringify(["src/App.vue"]));
+
+  const output = runCli(templateBin, tmpDir, ["ranges.json"]);
+  const nextText = normalizeTemplateMarks(fs.readFileSync(filePath, "utf8"));
+
+  assert.match(output, /插入 6 个 data-mark/);
+  assert.strictEqual(nextText.split("\n").length, vueText.split("\n").length);
+  assert.strictEqual(
+    nextText,
+    `<template>
+  <section data-mark-MARK>
+    <div data-mark-MARK v-if="show">yes</div>
+    <div data-mark-MARK v-else>no</div>
+    <template v-if="nested">
+      <span data-mark-MARK>nested</span>
+    </template>
+    <template v-else>
+      <strong data-mark-MARK>fallback</strong>
+    </template>
+    <footer data-mark-MARK>after nested templates</footer>
+  </section>
+</template>
+`
+  );
+}
+
+function testTemplateHandlesMultilineTagsAndIgnoresFakeTags() {
+  const tmpDir = makeTmpDir();
+  const vueText = `<script>
+const fake = "<template><Fake /></template>";
+</script>
+<template
+  lang="html"
+>
+  <!--
+    <Fake />
+  -->
+  <div
+    :title="'<span>not a tag</span>'"
+    class="box"
+  >
+    {{ condition ? "}} <em>not a tag</em>" : value }}
+    <span>one</span><b>two</b>
+  </div>
+  <textarea><i>plain text, not an element</i></textarea>
+</template>
+`;
+
+  const filePath = writeFixture(tmpDir, "src/App.vue", vueText);
+  writeFixture(tmpDir, "ranges.json", JSON.stringify(["src/App.vue"]));
+
+  const output = runCli(templateBin, tmpDir, ["ranges.json"]);
+  const nextText = normalizeTemplateMarks(fs.readFileSync(filePath, "utf8"));
+
+  assert.match(output, /插入 4 个 data-mark/);
+  assert.strictEqual(nextText.split("\n").length, vueText.split("\n").length);
+  assert.match(nextText, /<div data-mark-MARK\n/);
+  assert.match(nextText, /<span data-mark-MARK>one<\/span><b data-mark-MARK>/);
+  assert.match(nextText, /<textarea data-mark-MARK><i>plain text/);
+  assert.doesNotMatch(nextText, /<Fake data-mark/);
+  assert.doesNotMatch(nextText, /not a tag<\/em data-mark/);
+  assert.match(nextText, /const fake = "<template><Fake \/><\/template>";/);
+}
+
+function testTemplateMarksEachTagIndependentlyAndSupportsOneLineSfc() {
+  const tmpDir = makeTmpDir();
+  const vueText = `<template><div data-mark-12345678><span></span></div><b /></template>\r\n`;
+
+  const filePath = writeFixture(tmpDir, "src/App.VUE", vueText);
+  writeFixture(tmpDir, "ranges.json", JSON.stringify(["src/App.VUE"]));
+
+  const output = runCli(templateBin, tmpDir, ["ranges.json"]);
+  const nextText = normalizeTemplateMarks(fs.readFileSync(filePath, "utf8"));
+
+  assert.match(output, /插入 2 个 data-mark/);
+  assert.strictEqual(
+    nextText,
+    `<template><div data-mark-MARK><span data-mark-MARK></span></div><b data-mark-MARK /></template>\r\n`
+  );
+}
+
+function testTemplateSkipsNonHtmlTemplateLanguage() {
+  const tmpDir = makeTmpDir();
+  const vueText = `<template lang="pug">
+  div.fake
+</template>
+`;
+
+  const filePath = writeFixture(tmpDir, "src/App.vue", vueText);
+  writeFixture(tmpDir, "ranges.json", JSON.stringify(["src/App.vue"]));
+
+  const output = runCli(templateBin, tmpDir, ["ranges.json"]);
+
+  assert.match(output, /没有 template 块/);
+  assert.strictEqual(fs.readFileSync(filePath, "utf8"), vueText);
+}
+
 function testScriptDryRunDoesNotWriteAndIgnoresRanges() {
   const tmpDir = makeTmpDir();
   const vueText = `<template>
@@ -322,6 +437,10 @@ testSharedInputParsing();
 testTemplateDryRunDoesNotWriteAndIgnoresRanges();
 testTemplateWriteBackupAndIdempotency();
 testTemplateSkipsScriptAndStyle();
+testTemplateHandlesVElseAndNestedTemplateBlocks();
+testTemplateHandlesMultilineTagsAndIgnoresFakeTags();
+testTemplateMarksEachTagIndependentlyAndSupportsOneLineSfc();
+testTemplateSkipsNonHtmlTemplateLanguage();
 testScriptDryRunDoesNotWriteAndIgnoresRanges();
 testScriptWriteBackupImportPositionAndIdempotency();
 testScriptSetupAndMultipleBlocks();

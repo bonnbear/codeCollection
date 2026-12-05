@@ -38,7 +38,9 @@ function parseCliArgs(argv) {
 
 function getVueFileListFromInput(inputData) {
   if (Array.isArray(inputData)) {
-    return inputData.filter((item) => typeof item === "string");
+    return inputData.filter(
+      (item) => typeof item === "string" && item.trim() !== ""
+    );
   }
 
   if (inputData && typeof inputData === "object") {
@@ -55,7 +57,7 @@ function readFileListFromRangesJson(inputFile) {
     throw new Error(`ranges.json 不存在：${absInputPath}`);
   }
 
-  const rawText = fs.readFileSync(absInputPath, "utf8");
+  const rawText = fs.readFileSync(absInputPath, "utf8").replace(/^\uFEFF/, "");
   const inputData = JSON.parse(rawText);
   const fileList = getVueFileListFromInput(inputData);
 
@@ -67,123 +69,437 @@ function readFileListFromRangesJson(inputFile) {
 }
 
 function isVueFile(filePath) {
-  return filePath.endsWith(".vue");
+  return filePath.toLowerCase().endsWith(".vue");
 }
 
-function detectTemplateBlocks(lines) {
-  const blocks = [];
-  let index = 0;
+function parseTagAt(source, index) {
+  if (source[index] !== "<") return null;
 
-  while (index < lines.length) {
-    const line = lines[index];
-    const openMatch = line.match(/^\s*<template(?:\s[^>]*)?>/i);
+  let cursor = index + 1;
+  let closing = false;
 
-    if (!openMatch) {
-      index++;
+  if (source[cursor] === "/") {
+    closing = true;
+    cursor++;
+  }
+
+  if (!/[A-Za-z]/.test(source[cursor] || "")) return null;
+
+  const nameStart = cursor;
+
+  while (/[A-Za-z0-9:_\-.]/.test(source[cursor] || "")) cursor++;
+
+  const nameEnd = cursor;
+  let quote = null;
+
+  while (cursor < source.length) {
+    const char = source[cursor];
+
+    if (quote) {
+      if (char === quote) quote = null;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === ">") {
+      const beforeEnd = source.slice(nameEnd, cursor);
+
+      return {
+        start: index,
+        end: cursor,
+        closing,
+        name: source.slice(nameStart, nameEnd),
+        nameLower: source.slice(nameStart, nameEnd).toLowerCase(),
+        nameEnd,
+        selfClosing: !closing && /\/\s*$/.test(beforeEnd),
+      };
+    }
+
+    cursor++;
+  }
+
+  return null;
+}
+
+function skipHtmlComment(source, index) {
+  const end = source.indexOf("-->", index + 4);
+  return end < 0 ? source.length : end + 3;
+}
+
+function skipInterpolation(source, index) {
+  let cursor = index + 2;
+  let quote = null;
+  let escaped = false;
+  let lineComment = false;
+  let blockComment = false;
+
+  while (cursor < source.length) {
+    const char = source[cursor];
+    const next = source[cursor + 1];
+
+    if (lineComment) {
+      if (char === "\n" || char === "\r") lineComment = false;
+      cursor++;
       continue;
     }
 
-    const openLine = index + 1;
-    let closeIndex = index + 1;
-
-    while (closeIndex < lines.length) {
-      if (/^\s*<\/template\s*>/i.test(lines[closeIndex])) {
-        break;
+    if (blockComment) {
+      if (char === "*" && next === "/") {
+        blockComment = false;
+        cursor += 2;
+      } else {
+        cursor++;
       }
-
-      closeIndex++;
-    }
-
-    if (closeIndex >= lines.length) {
-      index++;
       continue;
     }
 
-    const closeLine = closeIndex + 1;
+    if (quote) {
+      if (escaped) {
+        escaped = false;
+      } else if (char === "\\") {
+        escaped = true;
+      } else if (char === quote) {
+        quote = null;
+      }
+      cursor++;
+      continue;
+    }
 
-    blocks.push({
-      type: "template",
-      openLine,
-      closeLine,
-      contentStartLine: openLine + 1,
-      contentEndLine: closeLine - 1,
-    });
+    if (char === '"' || char === "'" || char === "`") {
+      quote = char;
+      cursor++;
+      continue;
+    }
 
-    index = closeIndex + 1;
+    if (char === "/" && next === "/") {
+      lineComment = true;
+      cursor += 2;
+      continue;
+    }
+
+    if (char === "/" && next === "*") {
+      blockComment = true;
+      cursor += 2;
+      continue;
+    }
+
+    if (char === "}" && next === "}") return cursor + 2;
+
+    cursor++;
+  }
+
+  return source.length;
+}
+
+function findMatchingClosingTag(source, openTag) {
+  const rawTextTags = new Set([
+    "script",
+    "style",
+    "textarea",
+    "title",
+    "xmp",
+    "iframe",
+    "noembed",
+    "noframes",
+  ]);
+
+  if (rawTextTags.has(openTag.nameLower)) {
+    const closePattern = new RegExp(`<\\/\\s*${openTag.nameLower}\\s*>`, "ig");
+    closePattern.lastIndex = openTag.end + 1;
+    const match = closePattern.exec(source);
+    return match ? parseTagAt(source, match.index) : null;
+  }
+
+  let depth = 1;
+  let cursor = openTag.end + 1;
+
+  while (cursor < source.length) {
+    if (source.startsWith("<!--", cursor)) {
+      cursor = skipHtmlComment(source, cursor);
+      continue;
+    }
+
+    if (source.startsWith("{{", cursor)) {
+      cursor = skipInterpolation(source, cursor);
+      continue;
+    }
+
+    const tag = parseTagAt(source, cursor);
+
+    if (!tag) {
+      cursor++;
+      continue;
+    }
+
+    if (tag.nameLower === openTag.nameLower) {
+      if (tag.closing) {
+        depth--;
+        if (depth === 0) return tag;
+      } else if (!tag.selfClosing) {
+        depth++;
+      }
+    }
+
+    if (!tag.closing && !tag.selfClosing && rawTextTags.has(tag.nameLower)) {
+      const rawCloseTag = findMatchingClosingTag(source, tag);
+      cursor = rawCloseTag ? rawCloseTag.end + 1 : tag.end + 1;
+      continue;
+    }
+
+    cursor = tag.end + 1;
+  }
+
+  return null;
+}
+
+function readOpenTagAttributes(source, tag) {
+  const attributes = [];
+  let cursor = tag.nameEnd;
+
+  while (cursor < tag.end) {
+    while (/\s/.test(source[cursor] || "")) cursor++;
+    if (cursor >= tag.end || source[cursor] === "/") break;
+
+    const nameStart = cursor;
+
+    while (cursor < tag.end && !/[\s=/>]/.test(source[cursor])) cursor++;
+
+    const name = source.slice(nameStart, cursor);
+    while (/\s/.test(source[cursor] || "")) cursor++;
+
+    let value = null;
+
+    if (source[cursor] === "=") {
+      cursor++;
+      while (/\s/.test(source[cursor] || "")) cursor++;
+
+      const quote = source[cursor];
+
+      if (quote === '"' || quote === "'") {
+        cursor++;
+        const valueStart = cursor;
+        while (cursor < tag.end && source[cursor] !== quote) cursor++;
+        value = source.slice(valueStart, cursor);
+        if (source[cursor] === quote) cursor++;
+      } else {
+        const valueStart = cursor;
+        while (cursor < tag.end && !/[\s>]/.test(source[cursor])) cursor++;
+        value = source.slice(valueStart, cursor);
+      }
+    }
+
+    if (name) attributes.push({ name, value });
+  }
+
+  return attributes;
+}
+
+function hasDataMarkInTag(source, tag) {
+  return readOpenTagAttributes(source, tag).some((item) =>
+    /^data-mark-\d+$/i.test(item.name)
+  );
+}
+
+function isHtmlTemplateBlock(source, tag) {
+  const attributes = readOpenTagAttributes(source, tag);
+  if (attributes.some((item) => item.name.toLowerCase() === "src")) return false;
+
+  const langAttribute = attributes.find(
+    (item) => item.name.toLowerCase() === "lang"
+  );
+
+  if (!langAttribute) return true;
+  if (langAttribute.value == null) return false;
+
+  return (
+    langAttribute.value === "" ||
+    langAttribute.value.toLowerCase() === "html"
+  );
+}
+
+function findTemplateBlockOffsets(source) {
+  const blocks = [];
+  let cursor = 0;
+
+  while (cursor < source.length) {
+    if (source.startsWith("<!--", cursor)) {
+      cursor = skipHtmlComment(source, cursor);
+      continue;
+    }
+
+    const openTag = parseTagAt(source, cursor);
+
+    if (!openTag || openTag.closing) {
+      cursor++;
+      continue;
+    }
+
+    const closeTag = openTag.selfClosing
+      ? null
+      : findMatchingClosingTag(source, openTag);
+
+    if (
+      openTag.nameLower === "template" &&
+      closeTag &&
+      isHtmlTemplateBlock(source, openTag)
+    ) {
+      blocks.push({
+        type: "template",
+        openTag,
+        closeTag,
+        contentStart: openTag.end + 1,
+        contentEnd: closeTag.start,
+      });
+    }
+
+    cursor = closeTag ? closeTag.end + 1 : openTag.end + 1;
   }
 
   return blocks;
 }
 
-function createRandomId() {
-  return Math.floor(Math.random() * 90000000) + 10000000;
+function lineNumberAtOffset(source, offset) {
+  let line = 1;
+
+  for (let index = 0; index < offset; index++) {
+    if (source[index] === "\n") line++;
+  }
+
+  return line;
 }
 
-function hasDataMark(line) {
-  return /\bdata-mark-\d+\b/.test(line);
+function detectTemplateBlocks(lines) {
+  const source = lines.join("\n");
+
+  return findTemplateBlockOffsets(source).map((block) => {
+    const openLine = lineNumberAtOffset(source, block.openTag.start);
+    const openEndLine = lineNumberAtOffset(source, block.openTag.end);
+    const closeLine = lineNumberAtOffset(source, block.closeTag.start);
+
+    return {
+      type: "template",
+      openLine,
+      openEndLine,
+      closeLine,
+      contentStartLine: openEndLine + 1,
+      contentEndLine: closeLine - 1,
+    };
+  });
 }
 
-function isUnsafeTemplateLine(line) {
-  const trimmed = line.trim();
+function createRandomId(usedIds = new Set()) {
+  for (let attempt = 0; attempt < 1000; attempt++) {
+    const id = Math.floor(Math.random() * 90000000) + 10000000;
+    if (!usedIds.has(id)) return id;
+  }
 
-  if (!trimmed) return true;
-  if (trimmed.startsWith("<!--")) return true;
-  if (/^<\/[\w:-]+/.test(trimmed)) return true;
-  if (/^<!DOCTYPE/i.test(trimmed)) return true;
-  if (/^<\?xml/i.test(trimmed)) return true;
-  if (hasDataMark(line)) return true;
+  for (let id = 10000000; id <= 99999999; id++) {
+    if (!usedIds.has(id)) return id;
+  }
 
-  return false;
+  throw new Error("无法生成唯一的 data-mark ID");
+}
+
+function collectUsedDataMarkIds(source) {
+  const ids = new Set();
+  const pattern = /\bdata-mark-(\d+)\b/g;
+  let match;
+
+  while ((match = pattern.exec(source))) ids.add(Number(match[1]));
+
+  return ids;
+}
+
+function collectMarkInsertions(source, start, end, usedIds) {
+  const insertions = [];
+  const rawTextTags = new Set([
+    "script",
+    "style",
+    "textarea",
+    "title",
+    "xmp",
+    "iframe",
+    "noembed",
+    "noframes",
+  ]);
+  let cursor = start;
+
+  while (cursor < end) {
+    if (source.startsWith("<!--", cursor)) {
+      cursor = Math.min(skipHtmlComment(source, cursor), end);
+      continue;
+    }
+
+    if (source.startsWith("{{", cursor)) {
+      cursor = Math.min(skipInterpolation(source, cursor), end);
+      continue;
+    }
+
+    const tag = parseTagAt(source, cursor);
+
+    if (!tag || tag.end >= end) {
+      cursor++;
+      continue;
+    }
+
+    if (
+      !tag.closing &&
+      tag.nameLower !== "template" &&
+      !hasDataMarkInTag(source, tag)
+    ) {
+      const id = createRandomId(usedIds);
+      usedIds.add(id);
+      insertions.push({ index: tag.nameEnd, text: ` data-mark-${id}` });
+    }
+
+    if (!tag.closing && !tag.selfClosing && rawTextTags.has(tag.nameLower)) {
+      const closeTag = findMatchingClosingTag(source, tag);
+      cursor = closeTag ? closeTag.end + 1 : tag.end + 1;
+      continue;
+    }
+
+    cursor = tag.end + 1;
+  }
+
+  return insertions;
+}
+
+function applyInsertions(source, insertions) {
+  let nextSource = source;
+
+  for (const insertion of [...insertions].sort((a, b) => b.index - a.index)) {
+    nextSource =
+      nextSource.slice(0, insertion.index) +
+      insertion.text +
+      nextSource.slice(insertion.index);
+  }
+
+  return nextSource;
 }
 
 function insertDataMarkIntoTemplateLine(line) {
-  if (isUnsafeTemplateLine(line)) {
-    return {
-      changed: false,
-      line,
-    };
-  }
-
-  const match = line.match(/<([A-Za-z][\w:-]*)(\s|\/>|>)/);
-
-  if (!match) {
-    return {
-      changed: false,
-      line,
-    };
-  }
-
-  const attr = `data-mark-${createRandomId()}`;
-  const tagStartIndex = match.index;
-  const separator = match[2];
-  const insertIndex = tagStartIndex + match[0].indexOf(separator);
-  const nextLine =
-    line.slice(0, insertIndex) + ` ${attr}` + line.slice(insertIndex);
+  const usedIds = collectUsedDataMarkIds(line);
+  const insertions = collectMarkInsertions(line, 0, line.length, usedIds);
 
   return {
-    changed: true,
-    line: nextLine,
+    changed: insertions.length > 0,
+    line: applyInsertions(line, insertions),
+    inserted: insertions.length,
   };
 }
 
 function processTemplateBlock(lines, block) {
-  let inserted = 0;
+  const startIndex = Math.max(0, block.contentStartLine - 1);
+  const endIndex = Math.min(lines.length, block.contentEndLine);
 
-  for (
-    let lineNo = block.contentStartLine;
-    lineNo <= block.contentEndLine;
-    lineNo++
-  ) {
-    const lineIndex = lineNo - 1;
-    const result = insertDataMarkIntoTemplateLine(lines[lineIndex]);
+  if (startIndex >= endIndex) return 0;
 
-    if (result.changed) {
-      lines[lineIndex] = result.line;
-      inserted++;
-    }
+  const fragment = lines.slice(startIndex, endIndex).join("\n");
+  const result = insertDataMarkIntoTemplateLine(fragment);
+
+  if (result.changed) {
+    lines.splice(startIndex, endIndex - startIndex, ...result.line.split("\n"));
   }
 
-  return inserted;
+  return result.inserted;
 }
 
 function processVueFile(filePath, options) {
@@ -206,9 +522,7 @@ function processVueFile(filePath, options) {
   }
 
   const content = fs.readFileSync(absFilePath, "utf8");
-  const newline = content.includes("\r\n") ? "\r\n" : "\n";
-  const lines = content.split(/\r?\n/);
-  const templateBlocks = detectTemplateBlocks(lines);
+  const templateBlocks = findTemplateBlockOffsets(content);
 
   if (!templateBlocks.length) {
     console.log(`[skip] ${filePath} 没有 template 块`);
@@ -218,11 +532,16 @@ function processVueFile(filePath, options) {
     };
   }
 
-  let totalInserted = 0;
-
-  for (const block of templateBlocks) {
-    totalInserted += processTemplateBlock(lines, block);
-  }
+  const usedIds = collectUsedDataMarkIds(content);
+  const insertions = templateBlocks.flatMap((block) =>
+    collectMarkInsertions(
+      content,
+      block.contentStart,
+      block.contentEnd,
+      usedIds
+    )
+  );
+  const totalInserted = insertions.length;
 
   if (totalInserted === 0) {
     console.log(`[skip] ${filePath} 没有可插入标签或已经插过`);
@@ -232,7 +551,7 @@ function processVueFile(filePath, options) {
     };
   }
 
-  const nextContent = lines.join(newline);
+  const nextContent = applyInsertions(content, insertions);
 
   if (options.dryRun) {
     console.log(`[dry-run] ${filePath} 将插入 ${totalInserted} 个 data-mark`);
