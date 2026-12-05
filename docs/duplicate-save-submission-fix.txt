@@ -1,0 +1,587 @@
+保存操作重复提交问题分析与修复方案
+================================
+
+文档内容：问题原因、目标行为、修改步骤与修改后的实际行为
+整理日期：2026-07-29
+
+
+一、问题结论
+------------
+
+重复提交情况确实存在。
+
+当前 handleSave() 一开始就关闭弹框：
+
+```js
+invalidDialogVisible.value = false;
+```
+
+随后才执行：
+
+```js
+await saveData('rrCheck');
+```
+
+同时还存在以下问题：
+
+- 弹框保存按钮是普通 div，没有 disabled。
+- 没有“请求进行中”的防重复锁。
+- loading.value = true 在 saveData() 较后面才执行。
+- 页面 Loading 只覆盖 PeListComp 区域，不覆盖已经关闭的弹框。
+
+用户快速双击时，第二次点击可能再次进入 handleSave()，从而重复调用
+saveIpdPerformRecord。
+
+
+二、修改目标
+------------
+
+实现以下效果：
+
+```text
+点击待转化列表保存
+→ 弹框不关闭
+→ 弹框立即显示 Loading
+→ 保存按钮立即禁用
+→ 保存请求只能执行一次
+→ 接口成功后关闭弹框
+→ 接口失败时保留弹框
+```
+
+
+三、增加两个状态
+----------------
+
+放在现有 loading 定义附近：
+
+```js
+const loading = ref(false);
+
+// 待转化列表弹框保存 Loading
+const rrSaveLoading = ref(false);
+
+// 全局保存接口防重复锁
+const saveRequestPending = ref(false);
+```
+
+
+四、修改待转化列表弹框
+----------------------
+
+将原来的弹框内容：
+
+```vue
+<BaseDialog
+  :btnInfo="editTableDialogBtnInfo"
+  v-if="invalidDialogVisible"
+  @cancel="
+    invalidDialogSource = '';
+    invalidDialogVisible = false;
+  "
+  :headerText="locale === 'en-US' ? 'Save' : '保存'"
+  width="760px"
+>
+  <div
+    style="
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 1100px;
+      padding: 0 24px;
+      margin: 24px 0;
+      max-width: calc(99vw);
+    "
+  >
+```
+
+替换为：
+
+```vue
+<BaseDialog
+  v-if="invalidDialogVisible"
+  :btnInfo="editTableDialogBtnInfo"
+  :headerText="locale === 'en-US' ? 'Save' : '保存'"
+  width="760px"
+  @cancel="closeInvalidDialog"
+>
+  <div
+    v-loading="rrSaveLoading"
+    :element-loading-text="
+      locale === 'en-US'
+        ? 'Saving, please wait...'
+        : '正在保存，请稍候...'
+    "
+    element-loading-background="rgba(255, 255, 255, 0.8)"
+    style="
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 1100px;
+      min-height: 260px;
+      padding: 0 24px;
+      margin: 24px 0;
+      max-width: calc(99vw);
+      box-sizing: border-box;
+    "
+  >
+```
+
+这样保存过程中，弹框不会消失，并且整个弹框内容区域会显示 Loading。
+
+
+五、修改弹框底部按钮
+--------------------
+
+将原来的：
+
+```vue
+<div class="dialog-bottom">
+  <div
+    style="width: 96px"
+    class="td-btn cancel"
+    @click="
+      invalidDialogSource = '';
+      invalidDialogVisible = false;
+    "
+  >
+    {{ locale === 'en-US' ? 'Cancel' : '取消' }}
+  </div>
+
+  <div
+    v-if="canSaveAll"
+    style="width: 96px"
+    class="td-btn confirm"
+    @click="canSaveAll && handleSave()"
+  >
+    {{ locale === 'en-US' ? 'Save' : '保存' }}
+  </div>
+
+  <el-tooltip
+    v-else
+    :content="
+      locale === 'en-US'
+        ? 'After checking and completing the required information, you can save it.'
+        : '检查并完善必填项信息后才可以保存'
+    "
+    placement="top"
+    effect="dark"
+  >
+    <div
+      style="width: 96px"
+      class="td-btn confirm is-disabled"
+    >
+      {{ locale === 'en-US' ? 'Save' : '保存' }}
+    </div>
+  </el-tooltip>
+</div>
+```
+
+替换为：
+
+```vue
+<div class="dialog-bottom">
+  <div
+    style="width: 96px"
+    :class="[
+      'td-btn',
+      'cancel',
+      {
+        'is-disabled': rrSaveLoading || saveRequestPending,
+      },
+    ]"
+    @click="closeInvalidDialog"
+  >
+    {{ locale === 'en-US' ? 'Cancel' : '取消' }}
+  </div>
+
+  <div
+    v-if="canSaveAll"
+    style="width: 96px"
+    :class="[
+      'td-btn',
+      'confirm',
+      {
+        'is-disabled': rrSaveLoading || saveRequestPending,
+      },
+    ]"
+    @click="handleSave"
+  >
+    {{
+      rrSaveLoading || saveRequestPending
+        ? locale === 'en-US'
+          ? 'Saving...'
+          : '保存中...'
+        : locale === 'en-US'
+          ? 'Save'
+          : '保存'
+    }}
+  </div>
+
+  <el-tooltip
+    v-else
+    :content="
+      locale === 'en-US'
+        ? 'After checking and completing the required information, you can save it.'
+        : '检查并完善必填项信息后才可以保存'
+    "
+    placement="top"
+    effect="dark"
+  >
+    <div
+      style="width: 96px"
+      class="td-btn confirm is-disabled"
+    >
+      {{ locale === 'en-US' ? 'Save' : '保存' }}
+    </div>
+  </el-tooltip>
+</div>
+```
+
+
+六、增加关闭弹框方法
+--------------------
+
+```js
+const closeInvalidDialog = () => {
+  // 保存过程中禁止关闭弹框
+  if (rrSaveLoading.value || saveRequestPending.value) {
+    return;
+  }
+
+  invalidDialogSource.value = '';
+  invalidDialogVisible.value = false;
+};
+```
+
+
+七、完整替换 handleSave
+----------------------
+
+原来的代码会在请求开始前关闭弹框：
+
+```js
+const handleSave = async () => {
+  const fromPreview = invalidDialogSource.value === 'preview';
+
+  invalidDialogVisible.value = false;
+
+  try {
+    await saveData('rrCheck');
+    invalidDialogSource.value = '';
+
+    if (fromPreview) {
+      goPreview();
+    }
+  } catch (e) {
+    console.warn('save failed:', e);
+  }
+};
+```
+
+替换成：
+
+```js
+const handleSave = async () => {
+  // 第一层防重复：
+  // 当前按钮保存流程正在执行时，直接拦截后续点击
+  if (rrSaveLoading.value) {
+    return;
+  }
+
+  // 第二层防重复：
+  // 其他入口已经在调用保存接口时，也禁止再次保存
+  if (saveRequestPending.value) {
+    return;
+  }
+
+  // 记录本次弹框是否由预览操作触发
+  const fromPreview = invalidDialogSource.value === 'preview';
+
+  // 立即显示弹框 Loading
+  // 必须放在第一个 await 之前，保证双击第二次会被拦截
+  rrSaveLoading.value = true;
+
+  try {
+    await saveData('rrCheck');
+
+    invalidDialogSource.value = '';
+
+    // 保存成功后才关闭弹框
+    invalidDialogVisible.value = false;
+
+    // 如果之前是点击预览触发的转化弹框
+    // 保存成功后继续进入预览页
+    if (fromPreview) {
+      goPreview();
+    }
+  } catch (error) {
+    // 保存失败时不关闭弹框
+    // 用户可以看到原来的数据，并重新操作
+    console.warn('RR save failed:', error);
+  } finally {
+    rrSaveLoading.value = false;
+  }
+};
+```
+
+
+八、完整替换 saveData
+---------------------
+
+核心是增加：
+
+```js
+if (saveRequestPending.value) {
+  throw new Error('save request is already pending');
+}
+
+saveRequestPending.value = true;
+```
+
+并且通过最外层 finally 保证锁一定释放。
+
+```js
+const saveData = async (type = '') => {
+  // 防止页面保存、预览保存、RR 弹框保存同时重复触发
+  if (saveRequestPending.value) {
+    throw new Error('save request is already pending');
+  }
+
+  // 必须在任何 await 之前设置
+  // 第二次调用 saveData 时会被立即拦截
+  saveRequestPending.value = true;
+
+  try {
+    let demandList = [];
+    let reportList = [];
+    let gtmReportList = [];
+    let ipdPerformRecordSubPropertyList = [];
+
+    const relationInfoList = JSON.parse(
+      JSON.stringify(
+        projectData.value.ipdPerformRecordRelationInfoList || []
+      )
+    );
+
+    projectData.value.ipdPerformRecordPeList?.forEach((peItem) => {
+      if (peItem.ipdPerformRecordPeDemandList?.length) {
+        peItem.ipdPerformRecordPeDemandList.forEach((demandGroup) => {
+          demandList.push(
+            ...(demandGroup.ipdPerformRecordDemandList || [])
+          );
+        });
+      }
+
+      if (peItem.ipdPerformRecordReportList?.length) {
+        reportList.push(...peItem.ipdPerformRecordReportList);
+      }
+
+      if (peItem.gtmIpdPerformRecordReportList?.length) {
+        gtmReportList.push(...peItem.gtmIpdPerformRecordReportList);
+      }
+
+      if (peItem.ipdPerformRecordPeDemandList?.length) {
+        ipdPerformRecordSubPropertyList.push({
+          performRecordId: projectData.value.id,
+          opinion: peItem.opinion,
+          heavyTeamId: peItem.peId,
+        });
+      }
+    });
+
+    // 同一个 no 的 transformForm 数据同步
+    demandList = syncTransformFormInDemandList(demandList);
+
+    // 构造保存给后端的 RR 映射数据
+    const ipdDemandRrMappingList =
+      buildIpdDemandRrMappingList(demandList);
+
+    // 获取缺少 RR 转化必填信息的数据
+    const invalidList = getInvalidTransformList();
+
+    // 非 submitAllowed 场景下，需要校验履责意见
+    if (!projectData.value?.ipdPermission?.submitAllowed) {
+      let requiredOpinionCount = 0;
+
+      projectData.value.ipdPerformRecordPeList?.forEach((item) => {
+        if (item.ipdPerformRecordPeDemandList?.length) {
+          requiredOpinionCount++;
+        }
+      });
+
+      const filledOpinionCount = (
+        ipdPerformRecordSubPropertyList || []
+      ).filter((item) => {
+        return (item?.opinion ?? '').trim() !== '';
+      }).length;
+
+      if (filledOpinionCount !== requiredOpinionCount) {
+        projectData.value.ipdPerformRecordPeList?.forEach((item) => {
+          if (item.ipdPerformRecordPeDemandList?.length) {
+            item.show = true;
+
+            if (!item.opinion?.trim()) {
+              item.opinionError =
+                locale.value === 'en-US'
+                  ? 'Please enter PE/PDT Market Representative Accountability Opinion'
+                  : '请输入PE/PDT市场代表履责意见';
+            } else {
+              item.opinionError = '';
+            }
+          }
+        });
+
+        await nextTick();
+
+        ElMessage.error(
+          locale.value === 'en-US'
+            ? 'Please fill in all required fields before proceeding.'
+            : '请必填项填写后，再进行操作。'
+        );
+
+        const firstErrorEl =
+          document.querySelector('.input-error');
+
+        firstErrorEl?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+
+        throw new Error('没填写履责意见');
+      }
+    }
+
+    transformList.value = getTransformList();
+
+    // 普通页面保存：
+    // 只要有未生成 RR 的数据，就先打开待转化列表
+    //
+    // rrCheck：
+    // 已经是列表弹框二次确认，可以继续保存
+    //
+    // preview：
+    // 必填信息完整时可以直接保存后预览
+    if (
+      invalidList.length ||
+      (
+        transformList.value.length &&
+        type !== 'rrCheck' &&
+        type !== 'preview'
+      )
+    ) {
+      invalidTransformList.value = invalidList;
+      invalidDialogVisible.value = true;
+
+      throw new Error('invalid transform list');
+    }
+
+    if (relationInfoList.length) {
+      relationInfoList.forEach((item) => {
+        if (typeof item.detailInfo === 'string') {
+          item.detailInfo = JSON.parse(item.detailInfo);
+        }
+
+        item.detailInfo = JSON.stringify(
+          reverseTransform(item.detailInfo)
+        );
+      });
+    }
+
+    const params = {
+      id: projectData.value.id,
+      peInfoList: projectData.value.peInfoList,
+      ipdPerformRecordDemandList: demandList,
+      ipdPerformRecordRelationInfoList:
+        relationInfoList || [],
+      ipdPerformRecordReportList: reportList,
+      gtmIpdPerformRecordReportList: gtmReportList,
+      ipdPerformRecordSubPropertyList,
+      ipdDemandRrMappingList,
+    };
+
+    // 主页面内容区域 Loading
+    loading.value = true;
+
+    const res = await proxy.$axios.post(
+      `${proxy.INTERFACE.getExpcloudDomain()}/ugtm/api/v1/ipd/performRecord/saveIpdPerformRecord`,
+      params
+    );
+
+    if (res?.data?.code !== 200) {
+      throw new Error(
+        res?.data?.msg || 'save failed'
+      );
+    }
+
+    // 保存成功后更新初始快照
+    initData.value = JSON.stringify(projectData.value);
+    hadChange.value = false;
+
+    if (type !== 'preview') {
+      ElMessage.success(t('SaveingSucceeded'));
+
+      // 重新查询最新数据
+      await getData();
+    }
+
+    return res;
+  } finally {
+    // 无论接口成功、失败或者前置校验失败
+    // 都必须解除 Loading 和请求锁
+    loading.value = false;
+    saveRequestPending.value = false;
+  }
+};
+```
+
+
+九、补充禁用样式
+----------------
+
+```css
+.td-btn.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+```
+
+pointer-events: none 可以直接阻止保存中的第二次点击。
+
+
+十、修改后的实际行为
+--------------------
+
+```text
+第一次点击列表弹框“保存”
+├─ rrSaveLoading = true
+├─ 保存按钮显示“保存中...”
+├─ 弹框显示 Loading
+├─ 保存和取消按钮不可点击
+├─ saveRequestPending = true
+└─ 调用 saveIpdPerformRecord
+
+保存期间再次点击
+└─ 被 rrSaveLoading / saveRequestPending 拦截
+   不会再次调用接口
+
+接口成功
+├─ 刷新数据
+├─ 关闭待转化列表弹框
+└─ 清除 Loading
+
+接口失败
+├─ 保留待转化列表弹框
+├─ 清除 Loading
+└─ 用户可以再次保存
+```
+
+
+十一、重复声明注意事项
+----------------------
+
+上传代码中 saveData、invalidDialogVisible、getTransformList 等代码整体重复声明了
+两遍。上述修改只保留并修改其中一套，另一套重复代码需要删除，否则会出现重复
+声明或修改未生效的问题。
