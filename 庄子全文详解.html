@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="《庄子》三十三篇通行本全文、关键句译释、逐节深读与专题对读。支持关键词检索与离线阅读。">
+<meta name="description" content="《庄子》全书立意与三十三篇篇旨，附通行本全文、关键句译释、逐节深读与专题对读。">
 <title>庄子全文详解</title>
 <style>
 :root{color-scheme:light;--ground:#eee9dd;--paper:#f8f4e9;--ink:#272821;--muted:#59594c;--red:#8f342a;--red-deep:#692820;--line:#d7cebc;--pale:#f0e8d8;--note:#edf0e5;--green:#3f5646;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -41,7 +41,7 @@ button{cursor:pointer}
 .toc li a:hover,.toc li a:focus-visible{background:var(--pale);color:var(--red-deep)}
 .toc li a span{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;align-self:center}
 .book{min-width:0;background:var(--paper);border:1px solid var(--line);box-shadow:4px 4px 0 #dfd7c8}
-.hero,.volume,.chapter,.themes,.references{padding-inline:clamp(1rem,5.25vw,5rem)}
+.hero,.volume,.chapter,.intent,.themes,.references{padding-inline:clamp(1rem,5.25vw,5rem)}
 .hero{padding-block:clamp(2rem,7vw,5.6rem);background:linear-gradient(120deg,#f6efdf 0%,var(--paper) 72%);border-bottom:1px solid var(--line)}
 .hero .kicker{color:var(--red-deep);font-size:.85rem;letter-spacing:.15em;font-weight:700;margin:0 0 .85rem}
 h1,h2,h3,h4{line-height:1.35}
@@ -54,7 +54,7 @@ h1,h2,h3,h4{line-height:1.35}
 .volume{padding-block:1.1rem;border-bottom:1px solid var(--line);background:#eae7da;color:var(--green);display:flex;gap:1rem;align-items:baseline}
 .volume h2{margin:0;font:700 clamp(1.42rem,3vw,2rem)/1.4 var(--serif);letter-spacing:.11em}
 .volume span{font-size:.85rem;color:var(--muted)}
-.volume,.chapter,.section,.theme,.original p,.themes{scroll-margin-top:1rem}
+.volume,.chapter,.section,.intent,.intent-essay,.theme,.original p,.themes{scroll-margin-top:1rem}
 .chapter{padding-block:clamp(1.65rem,4.6vw,3.65rem);border-bottom:1px solid var(--line)}
 .chapter-header{margin:0 0 1.5rem}
 .chapter-header h3{margin:.23rem 0 .7rem;font:700 clamp(1.85rem,4vw,3rem)/1.27 var(--serif)}
@@ -83,13 +83,27 @@ h1,h2,h3,h4{line-height:1.35}
 .theme p{margin:.6rem 0}
 .theme p a{font-size:.86em}
 .theme p a:first-of-type{margin-inline-start:.25em}
+.intent{padding-block:clamp(1.65rem,4.4vw,3.8rem);border-bottom:1px solid var(--line)}
+.intent-head{border-top:3px solid var(--red);padding-top:clamp(.9rem,2vw,1.7rem)}
+.intent-head h2{margin:0 0 .8rem;font:700 clamp(1.9rem,4.35vw,3rem)/1.3 var(--serif)}
+.intent-head p,.intent-essay p{max-width:48em;line-height:1.95;margin:.6rem 0;color:var(--ink)}
+.intent-head strong{color:var(--red-deep)}
+.intent-essay{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.05rem}
+.intent-essay h3{font:700 clamp(1.18rem,2.6vw,1.55rem)/1.4 var(--serif);margin:0 0 .35rem;color:var(--green)}
+.intent-essay p a{font-size:.84em;white-space:normal}
+.intent-essay p a:first-of-type{margin-inline-start:.24em}
+.chapter-intent{margin:.6rem 0 1.5rem;max-width:54em;padding:clamp(.75rem,2vw,1.15rem) clamp(.8rem,2.5vw,1.5rem);border:1px solid var(--line);border-left:3px solid var(--red);background:#f2ebdd}
+.chapter-intent h4{font:700 1.2rem/1.55 var(--serif);margin:0 0 .35rem}
+.chapter-intent h4 span{font:700 .75rem/1.7 var(--sans);color:var(--red-deep);margin-inline-end:.45em}
+.chapter-intent p{font-size:.97rem;line-height:1.85;margin:.3rem 0}
+.chapter-intent .intent-links{margin:.6rem 0 0;font-size:.8rem}
 .annotation p{margin:0}
 .annotation strong{color:var(--green);margin-right:.55em}
 .chapter-nav{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin-top:1.55rem;font-size:.85rem}
 .references{padding-block:1.75rem;color:var(--muted)}
 .references h2{font:700 1.4rem var(--serif);color:var(--ink)}
 .references p{max-width:50em;font-size:.9rem}
-.original-only .annotation,.original-only .overview,.original-only .themes,.original-only a[href="#themes"]{display:none}
+.original-only .annotation,.original-only .overview,.original-only .themes,.original-only .intent,.original-only .chapter-intent,.original-only a[href="#themes"],.original-only a[href="#intent"]{display:none}
 .original-only .quoted-phrase{background:none}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:750px){
@@ -112,12 +126,13 @@ h1,h2,h3,h4{line-height:1.35}
   .wrap,.book{display:block;margin:0;padding:0;max-width:none;border:0;box-shadow:none}
   .hero,.volume{background:none;padding:.45rem 0}
   .hero h1{font-size:34pt}
-  .chapter,.themes,.references{padding:1rem 0}
+  .chapter,.intent,.themes,.references{padding:1rem 0}
   .volume,.chapter-header,.section h4{break-after:avoid}
   .original,.annotation{font-size:11pt;max-width:none}
   .annotation .close-reading,.quoted-phrase{background:none}
   .key-quote a{display:none}
-  .close-reading h5,.theme h3{break-after:avoid}
+  .close-reading h5,.theme h3,.intent-essay h3,.chapter-intent h4{break-after:avoid}
+  .chapter-intent{background:none}
   .original p{orphans:2;widows:2}
 }
 </style>
@@ -189,13 +204,58 @@ h1,h2,h3,h4{line-height:1.35}
 <header class="hero">
   <p class="kicker">南华真经 · 通行三十三篇</p>
   <h1>庄子全文详解</h1>
-  <p class="summary">古籍原文 · 关键句译释 · 义理细读</p>
-  <p class="about">全书依内篇、外篇、杂篇编排。每节保留完整原文，先交代段意，再拆解关键句，细读论证、寓言与语词的转折。读完一节，可循专题对读比较相近说法在不同篇章里的用意。</p>
-  <p class="hero-links"><a href="#inner">内篇 · 七篇</a><a href="#outer">外篇 · 十五篇</a><a href="#misc">杂篇 · 十一篇</a><a href="#themes">专题对读</a><a href="#sources">版本与来源</a></p>
+  <p class="summary">全书立意 · 古籍原文 · 逐节细读</p>
+  <p class="about">从全书立意入手，看《庄子》如何反观成见、拉开尺度，又怎样回到技艺、处世和治事。三十三篇各附本篇立意，篇内可回读原文和关键句译释。</p>
+  <p class="hero-links"><a href="#intent">全书立意</a><a href="#inner">内篇 · 七篇</a><a href="#outer">外篇 · 十五篇</a><a href="#misc">杂篇 · 十一篇</a><a href="#themes">专题对读</a><a href="#sources">版本与来源</a></p>
 </header>
+<section class="intent" id="intent" aria-labelledby="intent-heading">
+  <header class="intent-head">
+    <h2 id="intent-heading">《庄子》立意的深与远</h2>
+    <p>《庄子》最难得的一步，是连自己刚提出的好答案也放回现实中试一试。大鹏飞得比小鸟高，篇中就问大鹏凭什么飞。不材之木活下来，下一则却写主人杀了不会叫的雁。审度事物的尺度，本可帮我们找到行动的方向。一旦忘了尺度由谁设立、在哪些情况下有效，它就会把真实的生活裁剩一角。</p>
+    <p>它的立意可以这样理解。<strong>深，是追问一个判断凭什么成立，以及它让谁得利、让谁受损。远，是把生命和万物看得比眼前的胜负、身份和一次得失更长、更广，再带着这个眼光回到当下。</strong>这两步须合起来读。视野若只向高处升，野雉和浑沌便会再次被俯视者忘掉。心若只能守眼前的一端，也很难发现自己所珍惜的东西正在为那一端付出代价。</p>
+  </header>
+
+  <article class="intent-essay" id="intent-scale" tabindex="-1">
+    <h3>一、飞得越高，越能看见自己有所凭借</h3>
+    <p>鹏下视与人仰视，两边都可能看见无法辨清的苍茫。紧接着，作者把九万里的高空换成堂上一杯水。小草可以浮，杯子立进去便搁住。同样的浅水，是一物所能凭的条件，也是另一物所遇的阻碍。蜩鸠的可笑处在于只据飞到榆枋的经验，推定谁也不必远行。若读者反过来以鹏为度，把每只小鸟都量成失败者，也沿用了同一种推理。</p>
+    <p>“彼且惡乎待哉”出现在列子御风之后，但说到最大自由，原文还写“乘”与“御”。乘有承借，御须随气之变。沿着这层文字读，无待可以是一种无需钉死在某项条件上的活动方式。郭象谈各适性分，支遁更重视至人之游，两路都可回到一个难题：一时得其所待，与所待改变时仍能从容，有多大的距离？篇末让惠子换一种办法用瓠，又让人不取木材，仍可在樗树下睡卧，逍遥因此落到能否改变自己的要求上。<a href="#c01-s03">《逍遥游》原句</a> · <a href="#theme-freedom">郭象与支遁对读</a></p>
+  </article>
+
+  <article class="intent-essay" id="intent-judgment" tabindex="-1">
+    <h3>二、连“我怎会这样看”也放进判断里</h3>
+    <p>《齐物论》从孔窍发声写起。同一股风经过不同的孔窍，声音各不相同。由声音回看争论，人在说“这个是”时，已经带着所处的位置、熟用的词和过往的经验。若再指定一个同意我的人裁决，仍沿用同一套凭据，赢了也未增添理由。门轴的空处能容门转动，“道枢”这一形象使文章有了正面的回应：立场可以存在，能转到另一面看才有可能应对新事。</p>
+    <p>《秋水》的河伯见过海，才知道河并非全体。海若随即自比大山之小木，连海的尺度也纳入反省。问答最后仍说“察乎安危，寧於禍福，謹於去就”。因此眼光放大有具体结果，临事时分辨何处有险、何时当退变得更要紧。齐物保留事物之间的分际，也让使用分际的人承担说明它为何合用的责任。<a href="#c02-s04">《齐物论》道枢</a> · <a href="#c17-s03">《秋水》论观物与去就</a></p>
+  </article>
+
+  <article class="intent-essay" id="intent-care" tabindex="-1">
+    <h3>三、照料一件事，先看代价落在谁身上</h3>
+    <p>《养生主》让庖丁的解牛听起来合于乐舞，却也写他遇见筋骨聚结，视线停住，手势缓下来。若只记住行刀时的轻松，便会遗漏刀刃得以经用的另一半本事。《人间世》照出相似的危险。颜回本欲救卫，孔子却从“師心”发问：既然还未入卫，怎么就知道自己的道理能进对方的耳？“入則鳴，不入則止”把要说的话和讲的时机一起考虑。“虚”就有了实事可验，能不能发现此时听得进去，和会不会就此住口。</p>
+    <p>到《应帝王》，儵、忽确实想报恩，每日也确实能多凿出一窍，而浑沌因此死去。按凿者的尺度，七日进展都看得见。按浑沌所受，所谓改进每日都在损它的生机。寓言把恩意、做事的本领和最后的后果拆开，迫使治人的人也接受这一问。庖丁的迟、颜回的止、浑沌之不能复生，是同一问题在技艺、劝说和权力三个场合里的不同重量。<a href="#c03-s02">庖丁临族</a> · <a href="#c04-s02">颜回心斋</a> · <a href="#c07-s04">浑沌七窍</a></p>
+  </article>
+
+  <article class="intent-essay" id="intent-life" tabindex="-1">
+    <h3>四、把一生放到长时段里，眼前的哀乐仍有位置</h3>
+    <p>《大宗师》说“死生，命也，其有夜旦之常，天也”。夜与旦都在同一个过程里，白昼无从规定夜必须永久让位。接下去写病者和临死者，子来以铸炉为喻，想象造化可能重新形成任何形体。这个譬喻把眼前不能决定的变化放进更长的过程，因而降低了人必须牢牢守住自己既有形体的冲动。它没有给出变化以后会成为何物的答案。</p>
+    <p>《至乐》说庄子妻初死时，他“我獨何能無概然”，然后才从形生之先追想气与四时。若把最后的鼓盆提到第一刻，便把经过变化的哀乐改写成一条禁止悲伤的训令。《列御寇》再把天地日月说成葬具，问鸟与蚁何以一取一舍。这使本来只从死者及亲属看待的事务，也进入万物各有所食的世界。这里高远的一面，是能正视一己的分量有限，有深度的一面，则在于没有必要掩去丧失真正发生过的感触。<a href="#c06-s06">《大宗师》以造化为炉</a> · <a href="#c18-s02">《至乐》鼓盆</a> · <a href="#c32-s06">《列御寇》天地为棺椁</a></p>
+  </article>
+
+  <article class="intent-essay" id="intent-power" tabindex="-1">
+    <h3>五、活在世间的人，怎样不把世间的尺度奉成天命</h3>
+    <p>《让王》里子华子问，若得天下必须废掉一只手，昭僖侯肯伸手吗？他答不肯。子华子便用昭僖侯自己认下的轻重，一层层量到正在争夺的地。土地本是供人生活的条件，若为多一处土地而使身体、性命和百姓成了消耗品，谁在供养谁就倒置了。《胠箧》从另一面来问，一个整齐完备的法度落在夺国者手里，仍能照常运转。如此看，富国、大功、良法的名目都不足以说明善恶，还得查明谁能使用这些手段，谁来承受它们的运行。</p>
+    <p>但《让王》篇末也赞饿死的伯夷、叔齐，《盗跖》却从他们所付的生命代价加以批评。同样的“尊生”，可能导向保全性命，也可能紧接怎样活才不违所志的追问。《庄子》把这道分歧留下，使人有必要区分为虚名舍身和为不参与某种行为而承担后果。读到这里，“逍遥”便与身处礼俗、政治和利害中的实事相接了。一个人能否退、能否拒、拒绝之后愿意承受什么，都属于判断的一部分。<a href="#c28-s02">子华子论轻重</a> · <a href="#c10-s01">田成子窃法</a> · <a href="#c28-s06">《让王》伯夷叔齐</a> · <a href="#c29-s03">《盗跖》论殉名</a></p>
+  </article>
+
+  <article class="intent-essay" id="intent-form" tabindex="-1">
+    <h3>六、寓言为什么常说到一半又换说法</h3>
+    <p>若先告诉读者“人的尺度有偏”，读者很可能只觉得别人有偏。《山木》先给出一棵不材得终天年的树，容许人暂时学到一条免患之计，旋即拿不鸣的雁取消它的普遍性。濠梁一句“安知”在两位朋友口中有了不同问法，读者也要经历从一个问法转到另一个问法的过程。《寓言》把话托给他人、古人以及日出而能再说的卮言，是让判断显出自己的语境，留下改口的余地。</p>
+    <p>《天下》最后说百家各有所长、时有所用，犹如耳能听、目能见，却各有不及。篇中先写墨者的救急，再问其苦行能否成为人人的常法，赞庄周辞意广大也仍留“未之尽”。可以把《天下》看作后来的总评来读，篇篇牵合一种教条，便重演了“一察焉以自好”的困局。通读一遍之后，仍可回到一瓠、一雁、一次沉默：先辨它在这个场合具体说明什么，再用另一个场合试试此说能到何处。这样，高远的眼光才会反过来使眼前一件事看得更准。<a href="#c20-s01">《山木》木与雁</a> · <a href="#c17-s07">濠梁之辩</a> · <a href="#c27-s01">《寓言》三言</a> · <a href="#c33-s01">《天下》百家得失</a></p>
+  </article>
+</section>
+
 <header class="volume" id="inner"><h2>内篇</h2><span>七篇</span></header>
 <article class="chapter" id="c01" data-names="逍遥游 逍遙遊" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 1 篇</div><h3>逍遥游</h3><p class="overview">鲲鹏、小鸟与列子各有活动的条件，许由、大瓠和樗树又逐次松开名位、成见和功用的限制。篇中问逍遥，也问人凭什么认定何处可以逍遥。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/enjoyment-in-untroubled-ease/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c01"><h4 id="intent-c01"><span>本篇立意</span> 由飞行的高度问到自由的条件</h4><p>篇首先把鹏托到九万里，再问风若不厚，它能否仍作那样的飞行。这个转折将“能力有多大”变成“能力需要怎样的条件”。朝菌与大椿又使人想到，连什么叫长久都取决于眼前生命的尺度。许由辞天下、大瓠改作浮具、樗木下可以休息，末三类例子让趁势而游有了世间的样子。能越出那个只会照着官位、荣辱和通行用途算价值的自己，才看得到原来无暇或不肯做的事。</p><p class="intent-links"><a href="#c01-s01">鲲鹏图南</a> · <a href="#c01-s03">从一官到无所待</a> · <a href="#c01-s06">大瓠与不龟手之药</a> · <a href="#c01-s07">樗树与无何有之乡</a></p></section>
 <section class="section" id="c01-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>鲲鹏图南</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c01-p01">北冥有魚，其名為鯤。鯤之大，不知其幾千里也。化而為鳥，其名為鵬。鵬之背，不知其幾千里也；怒而飛，其翼若垂天之雲。是鳥也，海運則將徙於南冥。南冥者，天池也。齊諧者，志怪者也。諧之言曰：「鵬之徙於南冥也，水擊三千里，摶扶搖而上者九萬里，去以六月息者也。」野馬也，塵埃也，生物之以息相吹也。天之蒼蒼，其正色邪？<mark class="quoted-phrase">其遠而無所至極邪？其視下也亦若是，則已矣。</mark>且夫水之積也不厚，則負大舟也無力。覆杯水於坳堂之上，則芥為之舟，置杯焉則膠，水淺而舟大也。風之積也不厚，則其負大翼也無力。故九萬里則風斯在下矣，而後乃今培風；背負青天而莫之夭閼者，而後乃今將圖南。蜩與學鳩笑之曰：「我決起而飛，槍榆、枋，時則不至而控於地而已矣，奚以之九萬里而南為？」適莽蒼者三湌而反，腹猶果然；適百里者宿舂糧；適千里者三月聚糧。之二蟲又何知！小知不及大知，小年不及大年。奚以知其然也？朝菌不知晦朔，蟪蛄不知春秋，此小年也。楚之南有冥靈者，以五百歲為春，五百歲為秋；上古有大椿者，以八千歲為春，八千歲為秋。而彭祖乃今以久特聞，眾人匹之，不亦悲乎！</p></blockquote>
@@ -276,6 +336,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="逍遥游篇内导航"><a href="#top">返回书首</a><a href="#c02">齐物论 →</a></nav></article>
 <article class="chapter" id="c02" data-names="齐物论 齊物論" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 2 篇</div><h3>齐物论</h3><p class="overview">从三籁、成心和彼是，到辩论、梦与物化，本篇让读者反观判断赖以成立的位置。差别依然存在，问题是能否看见差别随视角和语境转换。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/adjustment-of-controversies/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c02"><h4 id="intent-c02"><span>本篇立意</span> 使判断能够回过头审查自己</h4><p>三籁使人先听众窍各响，随后“成心”指出我们如何把一种声音当成天然的准绳。论辩和裁决的难题又超过见解相异这一步，追问以何种标准判谁对，标准本身还须怎样获得理由。篇末用梦中的蝶和醒来的周把提问还给写书的人，叫他也无从站稳在谁永远清醒的位置上。“必有分”仍让两种经历各具实情。这里最深的意思，在于看见判断可能改正而仍然值得作出，留有回转余地也就成了一种识见。</p><p class="intent-links"><a href="#c02-s01">吾丧我与三籁</a> · <a href="#c02-s04">彼是与道枢</a> · <a href="#c02-s10">大梦与辩论的裁判</a> · <a href="#c02-s11">影的依待与庄周梦蝶</a></p></section>
 <section class="section" id="c02-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>吾丧我与三籁</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c02-p01">南郭子綦隱几而坐，仰天而噓，嗒焉似喪其耦。顏成子游立侍乎前，曰：「何居乎？形固可使如槁木，而心固可使如死灰乎？今之隱几者，非昔之隱几者也。」子綦曰：「偃，不亦善乎而問之也！今者吾喪我，汝知之乎？女聞人籟而未聞地籟，女聞地籟而未聞天籟夫！」子游曰：「敢問其方。」子綦曰：「夫大塊噫氣，其名為風。是唯无作，作則萬竅怒呺。而獨不聞之翏翏乎？山林之畏佳，大木百圍之竅穴，似鼻，似口，似耳，似枅，似圈，似臼，似洼者，似污者；激者，謞者，叱者，吸者，叫者，譹者，宎者，咬者，前者唱于而隨者唱喁。泠風則小和，飄風則大和，厲風濟則眾竅為虛。而獨不見之調調、之刁刁乎？」子游曰：「地籟則眾竅是已，人籟則比竹是已。敢問天籟。」子綦曰：「<mark class="quoted-phrase">夫吹萬不同，而使其自已也，咸其自取，怒者其誰邪！</mark>」</p></blockquote>
@@ -400,6 +461,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="齐物论篇内导航"><a href="#c01">← 逍遥游</a><a href="#top">返回书首</a><a href="#c03">养生主 →</a></nav></article>
 <article class="chapter" id="c03" data-names="养生主 養生主" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 3 篇</div><h3>养生主</h3><p class="overview">篇首言生命有限，庖丁以刀的经久示范如何循理避碍。余下几则分别从形体、处境与死亡着笔，拓展“全生”和“尽年”的含义。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/nourishing-the-lord-of-life/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c03"><h4 id="intent-c03"><span>本篇立意</span> 用有涯的生命安排无涯的事情</h4><p>知道许多与能以所知保住自己，是两项可以分开的本领。庖丁既识结构，也肯随时变慢，使聪明在一项有限的事情里获得分寸。泽雉宁在野外多走几步求食，说明一味求安稳也会损失本可保全的活动余地。秦失安时处顺，则把那把刀再难施展的终点也纳入考虑。全篇在许多处都不许人拿“养”来占尽“生”的时间，既有该练的本领，也有为求全保而无须继续追索的地方。</p><p class="intent-links"><a href="#c03-s01">有限之生与缘督</a> · <a href="#c03-s02">庖丁解牛</a> · <a href="#c03-s03">右师与泽雉</a> · <a href="#c03-s04">秦失吊老聃与薪火</a></p></section>
 <section class="section" id="c03-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>有限之生与缘督</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c03-p01">吾生也有涯，而知也无涯。<mark class="quoted-phrase">以有涯隨无涯，殆已；已而為知者，殆而已矣。</mark>為善无近名，為惡无近刑。緣督以為經，可以保身，可以全生，可以養親，可以盡年。</p></blockquote>
@@ -447,6 +509,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="养生主篇内导航"><a href="#c02">← 齐物论</a><a href="#top">返回书首</a><a href="#c04">人间世 →</a></nav></article>
 <article class="chapter" id="c04" data-names="人间世 人間世" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 4 篇</div><h3>人间世</h3><p class="overview">本篇把修养放到难以抽身的人事里检验。劝君、奉使、教储、做有用之材，都可能招祸，叙事由此追问怎样处世而保全其生。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/man-in-the-world-associated-with/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c04"><h4 id="intent-c04"><span>本篇立意</span> 把救人的志意放进真实的处境</h4><p>颜回的话若足以证明自己正直，却使卫君闭耳或更加暴虐，所欲达到的救民便不能仅凭话的正当来判断。叶公子高奉使与颜阖教储又显示，人有不能任选开端的公私责任，必须在其中辨认什么事能转、哪一步不可妄进。社树旁还有被伐的桂，支离疏还有征役和赈济的不同遭遇，他们都在同一世间承受各异的标准。本篇将“虚”写成在利害俱在的地方仍能有选择、有顾及的工夫。</p><p class="intent-links"><a href="#c04-s02">心斋、虚室与坐驰</a> · <a href="#c04-s03">叶公子高出使</a> · <a href="#c04-s04">颜阖辅佐太子</a> · <a href="#c04-s05">栎社树和商丘大木</a></p></section>
 <section class="section" id="c04-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>颜回赴卫前的反复碰壁</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c04-p01">顏回見仲尼請行。曰：「奚之？」曰：「將之衛。」曰：「奚為焉？」曰：「回聞衛君，其年壯，其行獨，輕用其國，而不見其過，輕用民死，死者以國量乎澤，若蕉，民其无如矣。回嘗聞之夫子曰：『治國去之，亂國就之，醫門多疾。』願以所聞思其則，庶幾其國有瘳乎！」仲尼曰：「譆！若殆往而刑耳！夫道不欲雜，雜則多，多則擾，擾則憂，憂而不救。古之至人，先存諸己，而後存諸人。所存於己者未定，何暇至於暴人之所行！且若亦知夫德之所蕩，而知之所為出乎哉？德蕩乎名，知出乎爭。名也者，相軋也；知也者，爭之器也。二者凶器，非所以盡行也。且德厚信矼，未達人氣；名聞不爭，未達人心。而彊以仁義繩墨之言術暴人之前者，是以人惡有其美也，命之曰菑人。菑人者，人必反菑之，若殆為人菑夫！且苟為悅賢而惡不肖，惡用而求有以異？若唯无詔，王公必將乘人而鬭其捷。而目將熒之，而色將平之，口將營之，容將形之，心且成之。<mark class="quoted-phrase">是以火救火，以水救水，名之曰益多，順始无窮。</mark>若殆以不信厚言，必死於暴人之前矣。且昔者桀殺關龍逢，紂殺王子比干，是皆脩其身以下傴拊人之民，以下拂其上者也，故其君因其脩以擠之。是好名者也。昔者堯攻叢枝、胥敖，禹攻有扈，國為虛厲，身為刑戮，其用兵不止，其求實无已。是皆求名、實者也，而獨不聞之乎？名、實者，聖人之所不能勝也，而況若乎！雖然，若必有以也，嘗以語我來！」顏回曰：「端而虛，勉而一，則可乎？」曰：「惡！惡可？夫以陽為充孔揚，采色不定，常人之所不違，因案人之所感，以求容與其心。名之曰日漸之德不成，而況大德乎！將執而不化，外合而內不訾，其庸詎可乎！」「然則我內直而外曲，成而上比。內直者，與天為徒。與天為徒者，知天子之與己皆天之所子，而獨以己言蘄乎而人善之，蘄乎而人不善之邪？若然者，人謂之童子，是之謂與天為徒。外曲者，與人之為徒也。擎、跽、曲拳，人臣之禮也，人皆為之，吾敢不為邪！為人之所為者，人亦无疵焉，是之謂與人為徒。成而上比者，與古為徒。其言雖教，讁之實也。古之有也，非吾有也。若然者，雖直不為病，是之謂與古為徒。若是，則可乎？」仲尼曰：「惡！惡可？大多政，法而不諜，雖固，亦无罪。雖然，止是耳矣，夫胡可以及化！猶師心者也。」</p></blockquote>
@@ -527,6 +590,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="人间世篇内导航"><a href="#c03">← 养生主</a><a href="#top">返回书首</a><a href="#c05">德充符 →</a></nav></article>
 <article class="chapter" id="c05" data-names="德充符 德充符" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 5 篇</div><h3>德充符</h3><p class="overview">“符”是凭验。篇中反复借受刑者、外貌异常者与人的交往，让德的凭验表现在安定、自守和感召力上。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/seal-of-virtue-complete/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c05"><h4 id="intent-c05"><span>本篇立意</span> 人的充实怎样被别人感到</h4><p>篇中屡屡用失足者、外貌惊人者迫使读者改问，能安顿来者的德依靠哪些可见凭证。停水的比喻将这种力量写得具体，平静为来者照出自身，无须靠不断向外显示自己。待到惠子问“无情”，哀乐好恶又从外界回到人对自己的作用。德之充，一面在死生毁誉的变化中维持平和，一面在相处时不把外貌、身份或一时的厌喜强加给人。把内心的安定放进这样的关系里，才见其中还有向外的一面。</p><p class="intent-links"><a href="#c05-s01">王骀与止水</a> · <a href="#c05-s04">哀骀他的才全与德不形</a> · <a href="#c05-s05">形貌、天与无情</a></p></section>
 <section class="section" id="c05-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>王骀与止水</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c05-p01">魯有兀者王駘，從之遊者，與仲尼相若。常季問於仲尼曰：「王駘，兀者也，從之遊者，與夫子中分魯。立不教，坐不議，虛而往，實而歸。固有不言之教，無形而心成者邪？是何人也？」仲尼曰：「夫子，聖人也。丘也，直後而未往耳。丘將以為師，而況不如丘者乎！奚假魯國！丘將引天下而與從之。」常季曰：「彼兀者也，而王先生，其與庸亦遠矣。若然者，其用心也，獨若之何？」仲尼曰：「死生亦大矣，而不得與之變，雖天地覆墜，亦將不與之遺。審乎無假，而不與物遷，命物之化，而守其宗也。」常季曰：「何謂也？」仲尼曰：「自其異者視之，肝膽楚越也；自其同者視之，萬物皆一也。夫若然者，且不知耳目之所宜，而游心於德之和，物視其所一，而不見其所喪，視喪其足，猶遺土也。」常季曰：「彼為己，以其知得其心，以其心得其常心，物何為最之哉？」仲尼曰：「<mark class="quoted-phrase">人莫鑑於流水，而鑑於止水，唯止能止眾止。</mark>受命於地，唯松柏獨也在，冬夏青青；受命於天，唯舜獨也正，幸能正生，以正眾生。夫保始之徵，不懼之實。勇士一人，雄入於九軍。將求名而能自要者，而猶若此，而況官天地，府萬物，直寓六骸，象耳目，一知之所知，而心未嘗死者乎！彼且擇日而登假，人則從是也。彼且何肯以物為事乎！」</p></blockquote>
@@ -585,6 +649,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="德充符篇内导航"><a href="#c04">← 人间世</a><a href="#top">返回书首</a><a href="#c06">大宗师 →</a></nav></article>
 <article class="chapter" id="c06" data-names="大宗师 大宗師" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 6 篇</div><h3>大宗师</h3><p class="overview">篇首以真人与真知讨论天、人界限，随后把道与化写入病死、交友、坐忘和贫困。诸人物身不由己时的应对，是理解篇名的重要线索。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/great-and-most-honoured-master/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c06"><h4 id="intent-c06"><span>本篇立意</span> 天与人怎样在变化中相处</h4><p>篇首先分天为、人为，随即追问凭什么确认所知的天不曾掺入人意。真人因而要在具体遭际中出场，能听到将死者借造化为炉，能看见亡友在别的时间尺度上继续变化。坐忘进一步把拟守的身份和聪明放回这一过程，末尾子舆仍冒雨送饭，让读者知道知命与照顾眼前之人可以同在。写到穷困没有可指认的主宰时，前面极为宏远的死生观又须回到一顿饭能够怎样扶人。</p><p class="intent-links"><a href="#c06-s01">天为、人为与真知</a> · <a href="#c06-s06">四友以造化为炉</a> · <a href="#c06-s08">许由论斧凿与颜回坐忘</a> · <a href="#c06-s09">风雨中问命</a></p></section>
 <section class="section" id="c06-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>天为、人为与真知</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c06-p01">知天之所為，知人之所為者，至矣。知天之所為者，天而生也；知人之所為者，以其知之所知，以養其知之所不知，終其天年而不中道夭者，是知之盛也。雖然，有患。<mark class="quoted-phrase">夫知有所待而後當，其所待者特未定也。</mark>庸詎知吾所謂天之非人乎？所謂人之非天乎？且有真人，而後有真知。</p></blockquote>
@@ -687,6 +752,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="大宗师篇内导航"><a href="#c05">← 德充符</a><a href="#top">返回书首</a><a href="#c07">应帝王 →</a></nav></article>
 <article class="chapter" id="c07" data-names="应帝王 應帝王" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">内篇 · 第 7 篇</div><h3>应帝王</h3><p class="overview">全篇讨论治者行动的边界。接舆和无名人从政治说到自然，季咸及浑沌的故事进一步问，知人之术和善意改造什么时候会伤害对象。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/normal-course-for-rulers-and-kings/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c07"><h4 id="intent-c07"><span>本篇立意</span> 有力量的人如何给别物留下余地</h4><p>开头连续质疑凭自己所好来治人，到壶子四见季咸，显示量人的术即使有局部效验，也留着无法为其所见执定的部分。镜子可以照人，照过即不存人。浑沌的死却由两位帝的好心逐日造成，治者拥有完成目标的能力，与对象能否承受这种完成是不同问题。用篇末反照前篇，明王须能容纳眼前之物自行生长，在已经能够动手时，还能看见全然不必动手的理由。</p><p class="intent-links"><a href="#c07-s01">四问四不知与治者的法式</a> · <a href="#c07-s02">无名人与明王</a> · <a href="#c07-s03">四相壶子</a> · <a href="#c07-s04">镜心与七窍之凿</a></p></section>
 <section class="section" id="c07-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>四问四不知与治者的法式</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c07-p01">齧缺問於王倪，四問而四不知。齧缺因躍而大喜，行以告蒲衣子。蒲衣子曰：「而乃今知之乎？有虞氏不及泰氏。有虞氏，其猶藏仁以要人，亦得人矣，而未始出於非人。泰氏，其臥徐徐，其覺于于，一以己為馬，一以己為牛，其知情信，其德甚真，而未始入於非人。」</p><p id="c07-p02">肩吾見狂接輿。狂接輿曰：「日中始何以語女？」肩吾曰：「告我：君人者，以己出經式義度，人孰敢不聽而化諸！」狂接輿曰：「是欺德也。其於治天下也，猶涉海鑿河，而使蚉負山也。夫聖人之治也，治外乎？正而後行，確乎能其事者而已矣。<mark class="quoted-phrase">且鳥高飛以避矰弋之害，鼷鼠深穴乎神丘之下，以避熏鑿之患，而曾二蟲之無知！</mark>」</p></blockquote>
@@ -735,6 +801,7 @@ h1,h2,h3,h4{line-height:1.35}
 <header class="volume" id="outer"><h2>外篇</h2><span>十五篇</span></header>
 <article class="chapter" id="c08" data-names="骈拇 駢拇" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 8 篇</div><h3>骈拇</h3><p class="overview">从骈拇、枝指和赘疣发问，讨论外在的道德标准、技艺与功名怎样反过来改换人的性命。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/webbed-toes/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c08"><h4 id="intent-c08"><span>本篇立意</span> 追问“修正”是否削去了性命</h4><p>常以相连的趾和分枝的指称为形体之余，而将它们强行划开的人，恰是使人痛哭的人。篇中将这层经验推进到礼乐与仁义，问社会所谓正形的尺度能否胜过一个人对自身条件的认识。臧、谷各有不同的用心却都亡羊，伯夷和盗跖为不同对象付出生命，遂将问题提到目的和代价的关系。断定所为高尚固然重要，仍要再问为了它用了谁的性命，以及失去的是否正是原来想养护的东西。</p><p class="intent-links"><a href="#c08-s01">形体的增益与技艺的过度</a> · <a href="#c08-s02">钩绳规矩与常然</a> · <a href="#c08-s03">臧谷亡羊与众人殉物</a></p></section>
 <section class="section" id="c08-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>形体的增益与技艺的过度</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c08-p01">駢拇枝指，出乎性哉！而侈於德。附贅縣疣，出乎形哉！而侈於性。多方乎仁義而用之者，列於五藏哉！而非道德之正也。是故駢於足者，連無用之肉也；枝於手者，樹無用之指也；多方駢枝於五藏之情者，淫僻於仁義之行，而多方於聰明之用也。是故駢於明者，亂五色，淫文章，青黃黼黻之煌煌非乎？而離朱是已。多於聰者，亂五聲，淫六律，金石、絲竹，黃鐘、大呂之聲非乎？而師曠是已。枝於仁者，擢德塞性以收名聲，使天下簧鼓以奉不及之法非乎？而曾、史是已。駢於辯者，纍瓦結繩竄句，遊心於堅白同異之間，而敝跬譽無用之言非乎？而楊、墨是已。故此皆多駢旁枝之道，非天下之至正也。彼正正者，不失其性命之情。<mark class="quoted-phrase">故合者不為駢，而枝者不為跂；長者不為有餘，短者不為不足。</mark>是故鳧脛雖短，續之則憂；鶴脛雖長，斷之則悲。故性長非所斷，性短非所續，無所去憂也。意仁義其非人情乎！彼仁人何其多憂也？且夫駢於拇者，決之則泣；枝於手者，齕之則啼。二者或有餘於數，或不足於數，其於憂一也。今世之仁人，蒿目而憂世之患；不仁之人，決性命之情而饕富貴。故意仁義其非人情乎！自三代以下者，天下何其囂囂也？</p></blockquote>
@@ -771,6 +838,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="骈拇篇内导航"><a href="#c07">← 应帝王</a><a href="#top">返回书首</a><a href="#c09">马蹄 →</a></nav></article>
 <article class="chapter" id="c09" data-names="马蹄 馬蹄" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 9 篇</div><h3>马蹄</h3><p class="overview">以整治马匹和加工陶木为喻，质问治者能否把顺从、齐一和技术成效当成善治的全部尺度。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/horsess-hoofs/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c09"><h4 id="intent-c09"><span>本篇立意</span> 谁有资格说马已被治好</h4><p>伯乐从驯服、齐整认定治马有成，篇中却让马自己的蹄、毛、饮食和死伤进入评估。此后受制之马学会逃避，说明驯治带来的机巧还可能被归咎于马，形成自证的循环。章中的耕织与野鹿构成理想化的对景，政治用意在指出整齐的表征未必等于善生。到后来《天道》仍写官职和形名，读者遂可再问：从一物能否按期可用，到它能否在制度中活得周全，这两个目标如何才不相害。</p><p class="intent-links"><a href="#c09-s01">伯乐善治马的代价</a> · <a href="#c09-s02">由天放到剖朴</a> · <a href="#c09-s03">马被束以后学会抵抗</a></p></section>
 <section class="section" id="c09-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>伯乐善治马的代价</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c09-p01">馬，蹄可以踐霜雪，毛可以禦風寒，齕草飲水，翹足而陸。此馬之真性也。雖有義臺、路寢，無所用之。及至伯樂，曰：「我善治馬。」燒之剔之，刻之雒之，連之以羈馽，編之以皁棧，馬之死者十二三矣；<mark class="quoted-phrase">飢之渴之，馳之驟之，整之齊之，前有橛飾之患，而後有鞭筴之威，而馬之死者已過半矣。</mark>陶者曰：「我善治埴，圓者中規，方者中矩。」匠人曰：「我善治木，曲者中鉤，直者應繩。」夫埴、木之性，豈欲中規矩鉤繩哉？然且世世稱之曰：「伯樂善治馬，而陶、匠善治埴木。」此亦治天下者之過也。</p></blockquote>
@@ -807,6 +875,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="马蹄篇内导航"><a href="#c08">← 骈拇</a><a href="#top">返回书首</a><a href="#c10">胠箧 →</a></nav></article>
 <article class="chapter" id="c10" data-names="胠箧 胠篋" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 10 篇</div><h3>胠箧</h3><p class="overview">由防窃的箱箧切入权力问题。作者反复追问，规则、符信与道德声望被有力者接管以后会服务于谁。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/cutting-open-satchels/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c10"><h4 id="intent-c10"><span>本篇立意</span> 把评判盗窃的工具也列入评判</h4><p>锁得越好，巨盗越能把封好的箱子整只抱走。田成子夺国时，原为防乱而设的章法也有助他延续权力，使窃国反显有名有制。立意由此越过个别人的善恶，指向管理工具落谁手中以及能为谁辩护。即使最有仁义名声的人握器，也还要问所用的斗衡、符玺和道德言语，是否让本来能质疑取夺的人失了凭借。去圣弃知一类极语，正以把这疑问推到极端的方式，卸掉法度本身就是保证的假设。</p><p class="intent-links"><a href="#c10-s01">巨盗连箱抬走</a> · <a href="#c10-s02">窃钩与窃国</a> · <a href="#c10-s03">结绳之世与远逐之风</a></p></section>
 <section class="section" id="c10-s01" tabindex="-1">
 <h4><span aria-label="第 1 段">01</span>巨盗连箱抬走</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c10-p01">將為胠篋、探囊、發匱之盜而為守備，則必攝緘、縢，固扃、鐍，此世俗之所謂知也。然而巨盜至，則負匱、揭篋、擔囊而趨，唯恐緘、縢、扃、鐍之不固也。然則鄉之所謂知者，不乃為大盜積者也？故嘗試論之，世俗之所謂知者，有不為大盜積者乎？所謂聖者，有不為大盜守者乎？何以知其然邪？昔者齊國鄰邑相望，雞狗之音相聞，罔罟之所布，耒耨之所刺，方二千餘里。闔四竟之內，所以立宗廟社稷，治邑、屋、州、閭、鄉曲者，曷嘗不法聖人哉！然而田成子一旦殺齊君而盜其國。<mark class="quoted-phrase">所盜者豈獨其國邪？並與其聖知之法而盜之。</mark>故田成子有乎盜賊之名，而身處堯、舜之安，小國不敢非，大國不敢誅，十二世有齊國。則是不乃竊齊國，並與其聖知之法，以守其盜賊之身乎？嘗試論之，世俗之所謂至知者，有不為大盜積者乎？所謂至聖者，有不為大盜守者乎？何以知其然邪？昔者龍逢斬，比干剖，萇弘胣，子胥靡，故四子之賢而身不免乎戮。故盜跖之徒問於跖曰：「盜亦有道乎？」跖曰：「何適而無有道邪？夫妄意室中之藏，聖也；入先，勇也；出後，義也；知可否，知也；分均，仁也。五者不備而能成大盜者，天下未之有也。」由是觀之，善人不得聖人之道不立，跖不得聖人之道不行；天下之善人少而不善人多，則聖人之利天下也少而害天下也多。</p></blockquote>
@@ -843,6 +912,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="胠箧篇内导航"><a href="#c09">← 马蹄</a><a href="#top">返回书首</a><a href="#c11">在宥 →</a></nav></article>
 <article class="chapter" id="c11" data-names="在宥 在宥" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 11 篇</div><h3>在宥</h3><p class="overview">开篇以“在宥”对治天下，黄帝、广成子、云将与鸿蒙依次将问题移到人心、养身及任物自化，末尾还保留了治事的层次。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/letting-be-and-exercising-forbearance/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c11"><h4 id="intent-c11"><span>本篇立意</span> 在有所任的世界里练习少干预</h4><p>“在宥”从容与任物自得出发，广成子拒答如何统御阴阳，转而谈黄帝怎样守身。鸿蒙说心养，也先把治理者自身的牵挂放回视线。篇末却没消去礼、法、事与民，一项项称其不可不应。全篇给无为留出两步，先清理替万物预设的好处，再辨在具体位置上仍有何事不得已而须做。从远处看，一位治者的主要成绩于是可以表现为许多事未由他亲擅，也没有因他忽略被丢下。</p><p class="intent-links"><a href="#c11-s02">广成子两答黄帝</a> · <a href="#c11-s03">云将问鸿蒙</a> · <a href="#c11-s05">治事的层次与天道人道</a></p></section>
 <section class="section" id="c11-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>在宥与勿攖人心</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c11-p01">聞在宥天下，不聞治天下也。在之也者，恐天下之淫其性也；宥之也者，恐天下之遷其德也。天下不淫其性，不遷其德，有治天下者哉！昔堯之治天下也，使天下欣欣焉人樂其性，是不恬也；桀之治天下也，使天下瘁瘁焉人苦其性，是不愉也。夫不恬不愉，非德也。非德也而可長久者，天下無之。人大喜邪，毗於陽。大怒邪，毗於陰。陰陽並毗，四時不至，寒暑之和不成，其反傷人之形乎！使人喜怒失位，居處無常，思慮不自得，中道不成章，於是乎天下始喬詰、卓鷙，而後有盜跖、曾、史之行。故舉天下以賞其善者不足，舉天下以罰其惡者不給，故天下之大不足以賞罰。自三代以下者，匈匈焉終以賞罰為事，彼何暇安其性命之情哉！而且說明邪，是淫於色也；說聰邪，是淫於聲也；說仁邪，是亂於德也；說義邪，是悖於理也；說禮邪，是相於技也；說樂邪，是相於淫也；說聖邪，是相於藝也；說知邪，是相於疵也。天下將安其性命之情，之八者，存可也；亡可也；天下將不安其性命之情，之八者，乃始臠卷、獊囊而亂天下也。而天下乃始尊之惜之，甚矣天下之惑也！豈直過也而去之邪！乃齊戒以言之，跪坐以進之，鼓歌以儛之，吾若是何哉！故君子不得已而臨邪天下，莫若無為。無為也，而後安其性命之情。故貴以身於為天下，則可以託天下；愛以身於為天下，則可以寄天下。故君子苟能無解其五藏，無擢其聰明，尸居而龍見，淵默而雷聲，神動而天隨，從容無為而萬物炊累焉。吾又何暇治天下哉！</p><p id="c11-p02">崔瞿問於老聃曰：「不治天下，安藏人心？」老聃曰：「<mark class="quoted-phrase">汝慎無攖人心。</mark>人心排下而進上，上下囚殺，淖約柔乎剛強。廉劌彫琢，其熱焦火，其寒凝冰。其疾俛仰之間，而再撫四海之外，其居也淵而靜，其動也縣而天。僨驕而不可係者，其唯人心乎！昔者黃帝始以仁義攖人之心，堯、舜於是乎股無胈，脛無毛，以養天下之形，愁其五藏以為仁義，矜其血氣以規法度。然猶有不勝也。堯於是放讙兜於崇山，投三苗於三峗，流共工於幽都，此不勝天下也夫！施及三王而天下大駭矣。下有桀、跖，上有曾、史，而儒、墨畢起。於是乎喜怒相疑，愚知相欺，善否相非，誕信相譏，而天下衰矣；大德不同，而性命爛漫矣；天下好知，而百姓求竭矣。於是乎釿鋸制焉，繩墨殺焉，椎鑿決焉。天下脊脊大亂，罪在攖人心。故賢者伏處大山嵁巖之下，而萬乘之君憂慄乎廟堂之上。今世殊死者相枕也，桁楊者相推也，刑戮者相望也，而儒、墨乃始離跂攘臂乎桎梏之間。意！甚矣哉！其無愧而不知恥也甚矣！吾未知聖知之不為桁楊椄槢也，仁義之不為桎梏、鑿枘也，焉知曾、史之不為桀、跖嚆矢也！故曰：『絕聖棄知而天下大治。』」</p></blockquote>
@@ -901,6 +971,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="在宥篇内导航"><a href="#c10">← 胠箧</a><a href="#top">返回书首</a><a href="#c12">天地 →</a></nav></article>
 <article class="chapter" id="c12" data-names="天地 天地" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 12 篇</div><h3>天地</h3><p class="overview">本篇兼讲宇宙生成、治国和存性。象罔得珠与汉阴丈人拒用桔槔，将“道”如何显现的问题写成最鲜明的两场故事。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/heaven-and-earth/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c12"><h4 id="intent-c12"><span>本篇立意</span> 何以得道，何以反被所得所困</h4><p>黄帝遣最会分辨者求珠，象罔反得，使可见的精明和真正取得的可能不再等同。汉阴丈人又把问题放到工具，桔槔确实省力，他担心随来的经营之心，其意也受到篇末孔子补议。从犧尊到弃木，名贵与卑贱最后都须面对失性这个共同代价。贯穿诸则的问法是：自己明明得到了可称道的效率、名字或器物时，有没有把使其原本可贵的自由和状态一并换掉？</p><p class="intent-links"><a href="#c12-s02">象罔得玄珠</a> · <a href="#c12-s05">汉阴丈人、机械与机心</a> · <a href="#c12-s07">举世誉己与百年木</a></p></section>
 <section class="section" id="c12-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 3 段">01–03</span>天地之化与金石之鸣</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c12-p01">天地雖大，其化均也；萬物雖多，其治一也；人卒雖眾，其主君也。君原於德而成於天，故曰：玄古之君天下，無為也，天德而已矣。以道觀言而天下之君正，以道觀分而君臣之義明，以道觀能而天下之官治，以道汎觀而萬物之應備。故通於天地者，德也；行於萬物者，道也；上治人者，事也；能有所藝者，技也。技兼於事，事兼於義，義兼於德，德兼於道，道兼於天。故曰：「古之畜天下者，無欲而天下足，無為而萬物化，淵靜而百姓定。」記曰：「通於一而萬事畢，無心得而鬼神服。」</p><p id="c12-p02">夫子曰：「夫道，覆載萬物者也，洋洋乎大哉！君子不可以不刳心焉。無為為之之謂天，無為言之之謂德，愛人利物之謂仁，不同同之之謂大，行不崖異之謂寬，有萬不同之謂富。故執德之謂紀，德成之謂立，循於道之謂備，不以物挫志之謂完。君子明於此十者，則韜乎其事心之大也，沛乎其為萬物逝也。若然者，藏金於山，藏珠於淵；不利貨財，不近貴富；不樂壽，不哀夭；不榮通，不醜窮；壽夭俱忘，窮通不足言矣。不拘一世之利以為己私分，不以王天下為己處顯。顯則明，萬物一府，死生同狀。」</p><p id="c12-p03">夫子曰：「夫道，淵乎其居也，漻乎其清也。金石不得，無以鳴。<mark class="quoted-phrase">故金石有聲，不考不鳴。萬物孰能定之！</mark>夫王德之人，素逝而恥通於事，立之本原而知通於神。故其德廣，其心之出，有物採之。故形非道不生，生非德不明。存形窮生，立德明道，非王德者邪！蕩蕩乎！忽然出，勃然動，而萬物從之乎！此謂王德之人。視乎冥冥，聽乎無聲。冥冥之中，獨見曉焉；無聲之中，獨聞和焉。故深之又深，而能物焉；神之又神，而能精焉。故其與萬物接也，至無而供其求，時騁而要其宿，大小、長短、修遠。」</p></blockquote>
@@ -981,6 +1052,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="天地篇内导航"><a href="#c11">← 在宥</a><a href="#top">返回书首</a><a href="#c13">天道 →</a></nav></article>
 <article class="chapter" id="c13" data-names="天道 天道" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 13 篇</div><h3>天道</h3><p class="overview">虚静与无为在篇首成为为君和修身的根本，后文由形名、仁义、书籍再到轮扁斲轮，追问可传的文字怎样联系实际所得。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/tian-dao/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c13"><h4 id="intent-c13"><span>本篇立意</span> 让文字与名分回到可检验的实行</h4><p>上半篇丁宁形名有职而有次序，末段的轮扁再把次序用到读书上。斲轮之劳存于手下可验的宽急，桓公所读却是积在纸上的言，若颠倒先后，便容易把后一件当成前一件的全部。这样的辨别适用于朝廷和实践两端。形名走得太早，会使臣民先去合名。书言走得太远，便使读者看不见得此言所须的具体经历。轮扁对古书的惊人评语还来自君前一道辩难，书把它记下来，正好让后来的读者重新检验。</p><p class="intent-links"><a href="#c13-s03">先后之序与形名</a> · <a href="#c13-s04">尧舜论用心与孔子藏书</a> · <a href="#c13-s06">言之所贵与轮扁斲轮</a></p></section>
 <section class="section" id="c13-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>流行不积与天乐</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c13-p01">天道運而無所積，故萬物成；帝道運而無所積，故天下歸；聖道運而無所積，故海內服。明於天，通於聖，六通四辟於帝王之德者，其自為也，昧然無不靜者矣。<mark class="quoted-phrase">聖人之靜也，非曰靜也善，故靜也，萬物無足以鐃心者，故靜也。</mark>水靜則明燭鬚眉，平中準，大匠取法焉。水靜猶明，而況精神！聖人之心靜乎，天地之鑑也，萬物之鏡也。夫虛靜恬淡，寂漠無為者，天地之平而道德之至，故帝王聖人休焉。休則虛，虛則實，實者倫矣。虛則靜，靜則動，動則得矣。靜則無為，無為也，則任事者責矣。無為則俞俞，俞俞者憂患不能處，年壽長矣。夫虛靜恬淡，寂寞無為者，萬物之本也。明此以南鄉，堯之為君也；明此以北面，舜之為臣也。以此處上，帝王天子之德也；以此處下，玄聖素王之道也。以此退居而閒游，江海山林之士服；以此進為而撫世，則功大名顯而天下一也。靜而聖，動而王，無為也而尊，樸素而天下莫能與之爭美。夫明白於天地之德者，此之謂大本大宗，與天和者也；所以均調天下，與人和者也。與人和者，謂之人樂；與天和者，謂之天樂。</p><p id="c13-p02">莊子曰：「吾師乎！吾師乎！虀萬物而不為戾，澤及萬世而不為仁，長於上古而不為壽，覆載天地、刻雕眾形而不為朽，此之謂天樂。故曰：知天樂者，其生也天行，其死也物化；靜而與陰同德，動而與陽同波。故知天樂者，無天怨，無人非，無物累，無鬼責。故曰：其動也天，其靜也地，一心定而王天下；其鬼不祟，其魂不疲，一心定而萬物服。言以虛靜推於天地，通於萬物，此之謂天樂。天樂者，聖人之心，以蓄天下也。」</p></blockquote>
@@ -1050,6 +1122,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="天道篇内导航"><a href="#c12">← 天地</a><a href="#top">返回书首</a><a href="#c14">天运 →</a></nav></article>
 <article class="chapter" id="c14" data-names="天运 天運" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 14 篇</div><h3>天运</h3><p class="overview">以天体运转起问，以咸池之乐和孔子求道写应时变化。礼义与经典都有来历，若把留下的形式当成活的生成过程，便无法随时而化。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/revolution-of-heaven/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c14"><h4 id="intent-c14"><span>本篇立意</span> 保存一段传统的生命，须看它因何成形</h4><p>舟车一到不合的地面便不能沿用，礼乐与先王之迹也要借某一时代的生活才会生效。咸池之乐又使听者由惧、怠入惑，表明并非只在推行规则时才需应变，连原先理解一种乐的感官和心情也会变动。结末孔子从乌鹊、鱼、虫说自己须先与化为人，方可影响别人。真正想接人教人，也要让自己的教法受新的时势检验。这给经典留的远义，是可以学习其形成的道理，一段文字从此还能生成新的恰当行为。</p><p class="intent-links"><a href="#c14-s02">咸池之乐的三层</a> · <a href="#c14-s03">刍狗、舟车、桔槔与时变</a> · <a href="#c14-s06">六经为迹与孔子知化</a></p></section>
 <section class="section" id="c14-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>孰主天运与至仁无亲</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c14-p01">天其運乎？地其處乎？日月其爭於所乎？孰主張是？孰維綱是？孰居無事推而行是？意者其有機緘而不得已邪？意者其運轉而不能自止邪？雲者為雨乎？雨者為雲乎？孰隆施是？孰居無事淫樂而勸是？風起北方，一西一東，有上彷徨，孰噓吸是？孰居無事而披拂是？敢問何故？巫咸袑曰：「來！吾語女。天有六極五常，帝王順之則治，逆之則凶。九洛之事，治成德備，監照下土，天下戴之，此謂上皇。」</p><p id="c14-p02">商太宰蕩問仁於莊子。莊子曰：「虎狼，仁也。」曰：「何謂也？」莊子曰：「父子相親，何為不仁？」曰：「請問至仁。」莊子曰：「至仁無親。」太宰曰：「蕩聞之：無親則不愛，不愛則不孝。謂至仁不孝，可乎？」莊子曰：「不然。夫至仁尚矣，孝固不足以言之。此非過孝之言也，不及孝之言也。夫南行者至於郢，北面而不見冥山，是何也？則去之遠也。故曰：以敬孝易，以愛孝難；以愛孝易，以忘親難；<mark class="quoted-phrase">忘親易，使親忘我難；使親忘我易，兼忘天下難；兼忘天下易，使天下兼忘我難。</mark>夫德遺堯、舜而不為也，利澤施於萬世，天下莫知也，豈直太息而言仁孝乎哉！夫孝悌仁義，忠信貞廉，此皆自勉以役其德者也，不足多也。故曰：至貴，國爵并焉；至富，國財并焉；至願，名譽并焉。是以道不渝。」</p></blockquote>
@@ -1119,6 +1192,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="天运篇内导航"><a href="#c13">← 天道</a><a href="#top">返回书首</a><a href="#c15">刻意 →</a></nav></article>
 <article class="chapter" id="c15" data-names="刻意 刻意" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 15 篇</div><h3>刻意</h3><p class="overview">由五种刻意求成的路径转入恬淡、虚静与养神。篇中反复强调保留生命与精神的余裕。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/ingrained-ideas/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c15"><h4 id="intent-c15"><span>本篇立意</span> 生命能否负担为了变好而无尽的自我要求</h4><p>高行者、治世者与求寿者本来所追的很不一样，却可能共用同一条路，把生活不断让位给特定指标。“不刻意而高”的连句逐一撤下必须得成的要求，让所谓平易恬惔成为在动静间都能留得余地的状态。藏剑之喻尤其把修养的成本从交出去的时间移到精神如何耗竭。此篇眼光的长处，在于连养生之术也要接受是否真令生长的反问，珍重一项力量有时可以具体表现为少拿出来证明自己拥有它。</p><p class="intent-links"><a href="#c15-s01">五类用心与不刻意</a> · <a href="#c15-s02">恬惔与天行物化</a> · <a href="#c15-s03">守神与藏剑</a></p></section>
 <section class="section" id="c15-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>五类用心与不刻意</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c15-p01">刻意尚行，離世異俗，高論怨誹，為亢而已矣，此山谷之士，非世之人，枯槁赴淵者之所好也。語仁義忠信，恭儉推讓，為修而已矣，此平世之士，教誨之人，遊居學者之所好也。語大功，立大名，禮君臣，正上下，為治而已矣，此朝廷之士，尊主強國之人，致功并兼者之所好也。就藪澤，處閒曠，釣魚閒處，無為而已矣，此江海之士，避世之人，閒暇者之所好也。吹呴呼吸，吐故納新，熊經鳥申，為壽而已矣，此道引之士，養形之人，彭祖壽考者之所好也。</p><p id="c15-p02">若夫不刻意而高，無仁義而修，無功名而治，無江海而閒，不道引而壽，<mark class="quoted-phrase">無不忘也，無不有也，澹然無極而眾美從之</mark>，此天地之道，聖人之德也。</p></blockquote>
@@ -1155,6 +1229,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="刻意篇内导航"><a href="#c14">← 天运</a><a href="#top">返回书首</a><a href="#c16">缮性 →</a></nav></article>
 <article class="chapter" id="c16" data-names="缮性 繕性" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 16 篇</div><h3>缮性</h3><p class="overview">缮性是修养性情。文章问能否用习俗的知识复归本初，并将自得的快乐和随爵禄来去的快乐并置。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/correcting-the-nature/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c16"><h4 id="intent-c16"><span>本篇立意</span> 得志的尺度由谁保管</h4><p>本篇从凭俗学的办法复性问起。借别人共同认定的明去搜求自身的本初，可能正将本初推到它所不在之处。“以知养恬”仍让知有位置，须看它能否增厚平和、减少欲望之间的争逐。末以轩冕比作暂寄，给显达与困约找到可互相验证的一面：若今日的乐全要等一项明日可被收回的东西担保，今日所得之志也仍寄在人手。保有志向在于能见其乐有自身的来处，故尚可应时而出、遇困而待。</p><p class="intent-links"><a href="#c16-s01">以恬养知而以知养恬</a> · <a href="#c16-s03">隐、得志与寄来的轩冕</a></p></section>
 <section class="section" id="c16-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>以恬养知而以知养恬</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c16-p01">繕性於俗，俗學以求復其初，滑欲於俗，思以求致其明，謂之蔽蒙之民。</p><p id="c16-p02"><mark class="quoted-phrase">古之治道者，以恬養知；知生而無以知為也，謂之以知養恬。</mark>知與恬交相養，而和理出其性。夫德，和也；道，理也。德無不容，仁也；道無不理，義也；義明而物親，忠也；中純實而反乎情，樂也；信行容體而順乎文，禮也。禮樂遍行，則天下亂矣。彼正而蒙己德，德則不冒，冒則物必失其性也。</p></blockquote>
@@ -1191,6 +1266,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="缮性篇内导航"><a href="#c15">← 刻意</a><a href="#top">返回书首</a><a href="#c17">秋水 →</a></nav></article>
 <article class="chapter" id="c17" data-names="秋水 秋水" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 17 篇</div><h3>秋水</h3><p class="overview">河伯由自大转为知所不知，再追问大小、贵贱与应变。后半的动物和人物寓言，把尺度的转换用到仕进、知人和理解异类上。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/floods-of-autumn/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c17"><h4 id="intent-c17"><span>本篇立意</span> 眼界的放大要使去就更准确</h4><p>河伯初见海时用大来纠正小，海若立刻让他再察天地、时序与职用，使读者发现换一个最大者仍未离开同一种衡量方式。篇中最后却重申明权和谨慎，尺度的可变足以要求审情度势，因而更难凭一句全同的话省略判断。辞楚聘、护腐鼠、濠上以人察鱼，接连把同一训练移往权力、欲望和知觉。能看到视线越过自己的处所，也能说出它仍从哪里出发，是这篇留下的远近之辨。</p><p class="intent-links"><a href="#c17-s01">河伯观海与井蛙夏虫</a> · <a href="#c17-s03">贵贱随所观与天人之分</a> · <a href="#c17-s06">濮水神龟与鹓鶵腐鼠</a> · <a href="#c17-s07">濠梁之辩</a></p></section>
 <section class="section" id="c17-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>河伯观海与井蛙夏虫</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c17-p01">秋水時至，百川灌河，涇流之大，兩涘渚崖之間，不辯牛馬。於是焉河伯欣然自喜，以天下之美為盡在己。順流而東行，至於北海，東面而視，不見水端，於是焉河伯始旋其面目，望洋向若而歎，曰：「野語有之曰『聞道百，以為莫己若』者，我之謂也。且夫我嘗聞少仲尼之聞而輕伯夷之義者，始吾弗信，今我睹子之難窮也，吾非至於子之門則殆矣，吾長見笑於大方之家。」</p><p id="c17-p02">北海若曰：「井蛙不可以語於海者，拘於虛也；夏蟲不可以語於冰者，篤於時也；曲士不可以語於道者，束於教也。<mark class="quoted-phrase">今爾出於崖涘，觀於大海，乃知爾醜，爾將可與語大理矣。</mark>天下之水，莫大於海，萬川歸之，不知何時止而不盈；尾閭泄之，不知何時已而不虛；春秋不變，水旱不知。此其過江河之流，不可為量數。而吾未嘗以此自多者，自以比形於天地而受氣於陰陽，吾在天地之間，猶小石小木之在大山也，方存乎見少，又奚以自多！計四海之在天地之間也，不似礨空之在大澤乎？計中國之在海內，不似稊米之在大倉乎？號物之數謂之萬，人處一焉；人卒九州，穀食之所生，舟車之所通，人處一焉。此其比萬物也，不似豪末之在於馬體乎？五帝之所連，三王之所爭，仁人之所憂，任士之所勞，盡此矣。伯夷辭之以為名，仲尼語之以為博，此其自多也，不似爾向之自多於水乎？」</p></blockquote>
@@ -1271,6 +1347,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="秋水篇内导航"><a href="#c16">← 缮性</a><a href="#top">返回书首</a><a href="#c18">至乐 →</a></nav></article>
 <article class="chapter" id="c18" data-names="至乐 至樂" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 18 篇</div><h3>至乐</h3><p class="overview">本篇由至乐如何可能发问，再以妻死、髑髅、海鸟等故事检查人习以为常的好恶。生命的乐与死生的化相互发明。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/perfect-enjoyment/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c18"><h4 id="intent-c18"><span>本篇立意</span> 追问乐究竟能否由所拥有的东西决定</h4><p>篇首把人所追的名位、味色、声乐一一与所得的劳苦相对，鼓盆则放在一场凡人都可能悲伤的丧事里试验这种追问。髑髅梦中又从死者的位置指认生者替它想的种种不幸未必适合。最严肃的一步在海鸟故事，鲁君用自己的极乐照料来客，却使鸟愁死。至乐因此有两面，自己需辨快乐如何形成，愿别人快乐时也应认识对方如何生活。有共同的化生，不妨正视各自所适的不同。</p><p class="intent-links"><a href="#c18-s01">世俗所乐与天地无为</a> · <a href="#c18-s02">鼓盆而歌与观化</a> · <a href="#c18-s03">髑髅入梦</a> · <a href="#c18-s04">海鸟在鲁庙</a></p></section>
 <section class="section" id="c18-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 4 段">01–04</span>世俗所乐与天地无为</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c18-p01">天下有至樂無有哉？有可以活身者無有哉？今奚為奚據？奚避奚處？奚就奚去？奚樂奚惡？</p><p id="c18-p02">夫天下之所尊者，富貴壽善也；所樂者，身安、厚味、美服、好色、音聲也；所下者，貧賤夭惡也；所苦者，身不得安逸，口不得厚味，形不得美服，目不得好色，耳不得音聲；若不得者，則大憂以懼。其為形也亦愚哉！</p><p id="c18-p03">夫富者，苦身疾作，多積財而不得盡用，其為形也亦外矣。夫貴者，夜以繼日，思慮善否，其為形也亦疏矣。人之生也，與憂俱生，壽者惛惛，久憂不死，何苦也！其為形也亦遠矣。烈士為天下見善矣，未足以活身。吾未知善之誠善邪，誠不善邪？若以為善矣，不足活身；以為不善矣，足以活人。故曰：「忠諫不聽，蹲循勿爭。」故夫子胥爭之以殘其形，不爭，名亦不成。誠有善無有哉？今俗之所為與其所樂，吾又未知樂之果樂邪，果不樂邪？吾觀夫俗之所樂，舉群趣者，誙誙然如將不得已，而皆曰樂者，吾未之樂也，亦未之不樂也。果有樂無有哉？吾以無為誠樂矣，又俗之所大苦也。故曰：「至樂無樂，至譽無譽。」</p><p id="c18-p04">天下是非果未可定也。雖然，無為可以定是非。至樂活身，唯無為幾存。請嘗試言之。<mark class="quoted-phrase">天無為以之清，地無為以之寧，故兩無為相合，萬物皆化。</mark>芒乎芴乎，而無從出乎！芴乎芒乎，而無有象乎！萬物職職，皆從無為殖。故曰：「天地無為也，而無不為也。」人也，孰能得無為哉！</p></blockquote>
@@ -1329,6 +1406,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="至乐篇内导航"><a href="#c17">← 秋水</a><a href="#top">返回书首</a><a href="#c19">达生 →</a></nav></article>
 <article class="chapter" id="c19" data-names="达生 達生" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 19 篇</div><h3>达生</h3><p class="overview">“达生”要通晓生命和遭遇的实际条件。捕蝉、操舟、养鸡、游水和斲木的故事，都写到练习、专注或顺应对象。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/full-understanding-of-life/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c19"><h4 id="intent-c19"><span>本篇立意</span> 越懂生活，越知道自己能做多少</h4><p>醉者坠车只是用来显示惊惧如何先伤其神，真正的守养还须长期训练。游吕梁者熟习回流与涌流，梓庆须入林辨材，看上去都如有神，所做却与环境条件最相贴近。与之相邻的东野稷驾车合规而马力竭，叫规矩和熟练都接受对象的实际负荷检验。末节扁子自问告孙休的言是否过深，把知人也纳入相同的分寸。技可以化得很远，远到每次应事时仍能知何处不便再用自己的技巧。</p><p class="intent-links"><a href="#c19-s01">弃累与醉者坠车</a> · <a href="#c19-s05">斗鸡如木与吕梁游水</a> · <a href="#c19-s06">梓庆作鐻、马力与忘适</a> · <a href="#c19-s07">孙休问困与以鸟养鸟</a></p></section>
 <section class="section" id="c19-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 3 段">01–03</span>弃累与醉者坠车</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c19-p01">達生之情者，不務生之所無以為；達命之情者，不務知之所無奈何。養形必先之以物，物有餘而形不養者有之矣；有生必先無離形，形不離而生亡者有之矣。生之來不能卻，其去不能止。悲夫！世之人以為養形足以存生，而養形果不足以存生，則世奚足為哉！雖不足為而不可不為者，其為不免矣。</p><p id="c19-p02">夫欲免為形者，莫如棄世。棄世則無累，無累則正平，正平則與彼更生，更生則幾矣。事奚足棄而生奚足遺？棄事則形不勞，遺生則精不虧。夫形全精復，與天為一。天地者，萬物之父母也，合則成體，散則成始。形精不虧，是謂能移；精而又精，反以相天。</p><p id="c19-p03">子列子問關尹曰：「至人潛行不窒，蹈火不熱，行乎萬物之上而不慄。請問何以至於此？」關尹曰：「是純氣之守也，非知巧果敢之列。居！吾語女。凡有貌象聲色者，皆物也，物與物何以相遠？夫奚足以至乎先？是色而已。則物之造乎不形，而止乎無所化，夫得是而窮之者，物焉得而止焉！彼將處乎不淫之度，而藏乎無端之紀，遊乎萬物之所終始，壹其性，養其氣，合其德，以通乎物之所造。夫若是者，其天守全，其神無郤，物奚自入焉！夫醉者之墜車，雖疾不死。骨節與人同，而犯害與人異，其神全也，乘亦不知也，墜亦不知也，死生驚懼不入乎其胷中，是故遻物而不慴。<mark class="quoted-phrase">彼得全於酒而猶若是，而況得全於天乎！</mark>聖人藏於天，故莫之能傷也。」復讎者不折鏌、干，雖有忮心者不怨飄瓦，是以天下平均。故無攻戰之亂，無殺戮之刑者，由此道也。不開人之天，而開天之天，開天者德生，開人者賊生。不厭其天，不忽於人，民幾乎以其真。</p></blockquote>
@@ -1409,6 +1487,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="达生篇内导航"><a href="#c18">← 至乐</a><a href="#top">返回书首</a><a href="#c20">山木 →</a></nav></article>
 <article class="chapter" id="c20" data-names="山木 山木" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 20 篇</div><h3>山木</h3><p class="overview">不材的树能活，不会叫的雁却被宰。由这对开头的反例出发，全篇讨论如何顺其所遇，也讨论名声、关系与逐利造成的牵累。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/tree-on-the-mountain/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c20"><h4 id="intent-c20"><span>本篇立意</span> 让一条有效的处世经验也接受反例</h4><p>木不成材可保，雁不能鸣却被杀，足以拆穿用有用或无用预测一切遭遇的办法。市南子的虚舟又让怒的条件从碰撞转到对方是否被当成有意。雕陵之游最后使这反省落在庄周本人，他正辨蝉、螳螂和鹊逐物忘身，自己已被人当作园中可疑之客。故“与时俱化”的分量，在于还肯按后来见到的东西修改刚才的自己，由不同情势决定怎样免累，连教人免累之人也没有豁免。</p><p class="intent-links"><a href="#c20-s01">不材之木与不能鸣之雁</a> · <a href="#c20-s02">鲁侯之忧与建德国</a> · <a href="#c20-s06">雕陵异鹊与旅舍二妾</a></p></section>
 <section class="section" id="c20-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>不材之木与不能鸣之雁</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c20-p01">莊子行於山中，見大木，枝葉盛茂，伐木者止其旁而不取也。問其故。曰：「無所可用。」莊子曰：「此木以不材得終其天年。」夫子出於山，舍於故人之家。故人喜，命豎子殺鴈而烹之。豎子請曰：「其一能鳴，其一不能鳴，請奚殺？」主人曰：「殺不能鳴者。」</p><p id="c20-p02">明日，弟子問於莊子曰：「昨日山中之木，以不材得終其天年；今主人之鴈，以不材死。先生將何處？」莊子笑曰：「周將處夫材與不材之間。<mark class="quoted-phrase">材與不材之間，似之而非也，故未免乎累。</mark>若夫乘道德而浮游則不然。無譽無訾，一龍一蛇，與時俱化，而無肯專為；一上一下，以和為量，浮游乎萬物之祖；物物而不物於物，則胡可得而累邪！此黃帝、神農之法則也。若夫萬物之情，人倫之傳，則不然。合則離，成則毀，廉則挫，尊則議，有為則虧，賢則謀，不肖則欺，胡可得而必乎哉？悲夫！弟子志之，其唯道德之鄉乎！」</p></blockquote>
@@ -1478,6 +1557,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="山木篇内导航"><a href="#c19">← 达生</a><a href="#top">返回书首</a><a href="#c21">田子方 →</a></nav></article>
 <article class="chapter" id="c21" data-names="田子方 田子方" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 21 篇</div><h3>田子方</h3><p class="overview">题取开头人物之名。篇中以“道存目击”、真画者、臧丈人和孙叔敖等故事写德的感受、处境的转换与不系于外在得失。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/tian-zi-fang/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c21"><h4 id="intent-c21"><span>本篇立意</span> 如何识别一个人言迹之外的真实</h4><p>本篇用孔子对温伯雪子不发一言，让平常靠问答验学的办法暂时失效。又用画者解衣盘坐和列御寇临渊不能射，让正式表演中难辨的能与不能在另一处情境中出现。人有可以学的步趋，也有一时可见而学者若紧跟外在姿态反会失掉的地方。孙叔敖的三仕三去、凡君面对亡国的话将识人的问题拉到更长时段。经一次印象所得的人，得放在进退换位和得失来去时继续观察。</p><p class="intent-links"><a href="#c21-s01">无择之师与目击道存</a> · <a href="#c21-s02">颜渊追随不到之处</a> · <a href="#c21-s04">一儒、饭牛人与解衣画者</a> · <a href="#c21-s06">临渊射、三仕三已与凡楚存亡</a></p></section>
 <section class="section" id="c21-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 4 段">01–04</span>无择之师与目击道存</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c21-p01">田子方侍坐於魏文侯，數稱谿工。文侯曰：「谿工，子之師邪？」子方曰：「非也。無擇之里人也，稱道數當，故無擇稱之。」文侯曰：「然則子無師邪？」子方曰：「有。」曰：「子之師誰邪？」子方曰：「東郭順子。」文侯曰：「然則夫子何故未嘗稱之？」子方曰：「其為人也真，人貌而天虛，緣而葆真，清而容物。物無道，正容以悟之，使人之意也消。無擇何足以稱之！」</p><p id="c21-p02">子方出，文侯儻然終日不言，召前立臣，而語之曰：「遠矣全德之君子！始吾以聖知之言、仁義之行為至矣，吾聞子方之師，吾形解而不欲動，口鉗而不欲言。吾所學者直土梗耳，夫魏真為我累耳！」</p><p id="c21-p03">溫伯雪子適齊，舍於魯。魯人有請見之者，溫伯雪子曰：「不可。吾聞中國之君子，明乎禮義而陋於知人心，吾不欲見也。」至於齊，反舍於魯，是人也又請見。溫伯雪子曰：「往也蘄見我，今也又蘄見我，是必有以振我也。」出而見客，入而歎。明日見客，又入而歎。其僕曰：「每見之客也，必入而歎，何邪？」曰：「吾固告子矣：『中國之民，明乎禮義而陋乎知人心。』昔之見我者，進退一成規，一成矩；從容一若龍，一若虎；其諫我也似子，其道我也似父。是以歎也。」</p><p id="c21-p04">仲尼見之而不言。子路曰：「吾子欲見溫伯雪子久矣，見之而不言，何邪？」仲尼曰：「<mark class="quoted-phrase">若夫人者，目擊而道存矣，亦不可以容聲矣。</mark>」</p></blockquote>
@@ -1547,6 +1627,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="田子方篇内导航"><a href="#c20">← 山木</a><a href="#top">返回书首</a><a href="#c22">知北游 →</a></nav></article>
 <article class="chapter" id="c22" data-names="知北游 知北遊 知北遊" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">外篇 · 第 22 篇</div><h3>知北游</h3><p class="overview">让名为“知”的人物北游问道，开篇便由沉默者和欲言而忘者占先。后续对话分别用天地、身体、粪溺与技艺回答道何以无所不在。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/knowledge-rambling-in-the-north/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c22"><h4 id="intent-c22"><span>本篇立意</span> 在问“道在哪里”之前先问你把什么排除在外</h4><p>知的问法假定道如一艺，可以按步骤得到，黄帝偏把不回答的人推到比自己更近的位置。东郭子又以为道殊高，而回答从蝼蚁一直降到屎溺，逼出问题暗中携带的贵贱。等人放宽可见的范围，仍须给不可穷知的来由留下位置。“有形”“无形”“至言去言”由此不再只谈玄虚。结末问和人相将相迎怎样不伤物，使去掉固定答案有了一个现实用处，我们较有可能照见对象向来被忽略的情实。</p><p class="intent-links"><a href="#c22-s01">知、无为谓和狂屈</a> · <a href="#c22-s04">道在蝼蚁、稊稗、瓦甓与屎溺</a> · <a href="#c22-s05">老龙之死、泰清问道与光曜问无</a> · <a href="#c22-s06">捶钩、天地未生与外化内守</a></p></section>
 <section class="section" id="c22-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 4 段">01–04</span>知、无为谓和狂屈</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c22-p01">知北遊於玄水之上，登隱弅之丘，而適遭無為謂焉。知謂無為謂曰：「予欲有問乎若：何思何慮則知道？何處何服則安道？何從何道則得道？」三問而無為謂不答也，非不答，不知答也。知不得問，反於白水之南，登狐闋之丘，而睹狂屈焉。知以之言也問乎狂屈。狂屈曰：「唉！予知之，將語若，中欲言而忘其所欲言。」知不得問，反於帝宮，見黃帝而問焉。黃帝曰：「無思無慮始知道，無處無服始安道，無從無道始得道。」</p><p id="c22-p02">知問黃帝曰：「我與若知之，彼與彼不知也，其孰是邪？」黃帝曰：「彼無為謂真是也，狂屈似之，我與汝終不近也。夫知者不言，言者不知，故聖人行不言之教。道不可致，德不可至。仁可為也，義可虧也，禮相偽也。故曰：『失道而後德，失德而後仁，失仁而後義，失義而後禮。禮者，道之華而亂之首也。』故曰：『為道者日損，損之又損之，以至於無為，無為而無不為也。』今已為物也，欲復歸根，不亦難乎！其易也，其唯大人乎！生也死之徒，死也生之始，孰知其紀！人之生，氣之聚也，聚則為生，散則為死。若死生為徒，吾又何患！故萬物一也，是其所美者為神奇，其所惡者為臭腐；臭腐復化為神奇，神奇復化為臭腐。故曰：『通天下一氣耳。』聖人故貴一。」</p><p id="c22-p03">知謂黃帝曰：「吾問無為謂，無為謂不應我，非不我應，不知應我也。吾問狂屈，狂屈中欲告我而不我告，非不我告，中欲告而忘之也。今予問乎若，若知之，奚故不近？」黃帝曰：「<mark class="quoted-phrase">彼其真是也，以其不知也；此其似之也，以其忘之也；予與若終不近也，以其知之也。</mark>」</p><p id="c22-p04">狂屈聞之，以黃帝為知言。</p></blockquote>
@@ -1617,6 +1698,7 @@ h1,h2,h3,h4{line-height:1.35}
 <header class="volume" id="misc"><h2>杂篇</h2><span>十一篇</span></header>
 <article class="chapter" id="c23" data-names="庚桑楚 庚桑楚" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 23 篇</div><h3>庚桑楚</h3><p class="overview">庚桑楚不愿居功，南荣趎向老聃寻问养生，后半改用连串论说，讨论知止、心静和不得已而动。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/geng-sang-chu/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c23"><h4 id="intent-c23"><span>本篇立意</span> 安定之心也会被求成之意重新牵走</h4><p>南荣趎用力召好去恶，仍困在自愁中。“冰解冻释”使修养有了像解开僵结一般的次序，可连“宇泰定”来读，先不把喜怒、去就、知能搅作一团，才足以辨明当下当做之事。开头的丰收又提示庚桑楚拒把季节与百姓的努力收入私功。两处放到一起，虚静的效验就有内外两种考验，自身会不会因求之太急而再度固着，众人是否仍能各用其力而不被一个显达的人收为功名。</p><p class="intent-links"><a href="#c23-s01">庚桑楚避畏垒人的祭祀</a> · <a href="#c23-s03">卫生之经与天光</a> · <a href="#c23-s06">四组牵动与从虚而行</a> · <a href="#c23-s07">羿、雀与不受毁誉</a></p></section>
 <section class="section" id="c23-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 4 段">01–04</span>庚桑楚避畏垒人的祭祀</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c23-p01">老聃之役，有庚桑楚者，偏得老聃之道，以北居畏壘之山。其臣之畫然知者去之，其妾之挈然仁者遠之，擁腫之與居，鞅掌之為使。居三年，畏壘大壤。畏壘之民相與言曰：「庚桑子之始來，吾洒然異之。今吾日計之而不足，歲計之而有餘。庶幾其聖人乎！子胡不相與尸而祝之，社而稷之乎？」</p><p id="c23-p02">庚桑子聞之，南面而不釋然。弟子異之。庚桑子曰：「弟子何異於予？夫春氣發而百草生，正得秋而萬寶成。夫春與秋，豈無得而然哉？天道已行矣。吾聞至人尸居環堵之室，而百姓猖狂不知所如往。今以畏壘之細民而竊竊欲俎豆予于賢人之閒，我其杓之人邪？吾是以不釋於老聃之言。」</p><p id="c23-p03">弟子曰：「不然。夫尋常之溝，巨魚無所還其體，而鯢鰌為之制；步仞之丘陵，巨獸無所隱其軀，而㜸狐為之祥。且夫尊賢授能，先善與利，自古堯、舜以然，而況畏壘之民乎？夫子亦聽矣！」</p><p id="c23-p04">庚桑子曰：「小子來！夫函車之獸，介而離山，則不免於罔罟之患；吞舟之魚，碭而失水，則蟻能苦之。故鳥獸不厭高，魚鱉不厭深。夫全其形生之人，藏其身也，不厭深眇而已矣。且夫二子者，又何足以稱揚哉！是其於辯也，將妄鑿垣牆而殖蓬蒿也。簡髮而櫛，數米而炊，竊竊乎又何足以濟世哉！<mark class="quoted-phrase">舉賢則民相軋，任知則民相盜。之數物者，不足以厚民。</mark>民之於利甚勤，子有殺父，臣有殺君，正晝為盜，日中穴杯。吾語女：大亂之本，必生於堯、舜之間，其末存乎千世之後。千世之後，其必有人與人相食者也。」</p></blockquote>
@@ -1697,6 +1779,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="庚桑楚篇内导航"><a href="#c22">← 知北游</a><a href="#top">返回书首</a><a href="#c24">徐无鬼 →</a></nav></article>
 <article class="chapter" id="c24" data-names="徐无鬼 徐無鬼" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 24 篇</div><h3>徐无鬼</h3><p class="overview">徐无鬼以相狗相马使武侯开颜，随后篇章多次转场，比较治世、用人、辩论和声名怎样影响人各自的所宜。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/xu-wu-gui/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c24"><h4 id="intent-c24"><span>本篇立意</span> 让能力存在而不成为别人必须服从的尺度</h4><p>徐无鬼能使武侯发笑，凭的是极寻常的狗马之谈，接着以牧马去害答治天下，处处先把对象所受放到中央。《徐无鬼》又保存两场不同的知己之难，匠石没了郢人便无从再运斤，管仲说以自己的贤临人也未有能得人者。结末脚赖未踩之地，与篇头真人话语可以松动朝廷的老套相照。我们理解怎样行动，往往也靠未占住的位置、未料到的反应和未自有的同伴，这样的见识足以改变有本领者与他人相处的方式。</p><p class="intent-links"><a href="#c24-s01">相狗相马与足音</a> · <a href="#c24-s02">以义偃兵与牧马童子</a> · <a href="#c24-s03">善射、调瑟与匠石运斤</a> · <a href="#c24-s04">隰朋、巧猿与子綦自问</a> · <a href="#c24-s08">随时之药与立足的未踩之地</a></p></section>
 <section class="section" id="c24-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 3 段">01–03</span>相狗相马与足音</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c24-p01">徐無鬼因女商見魏武侯，武侯勞之曰：「先生病矣！苦於山林之勞，故乃肯見於寡人。」徐無鬼曰：「我則勞於君，君有何勞於我？君將盈耆欲，長好惡，則性命之情病矣；君將黜耆欲，掔好惡，則耳目病矣。我將勞君，君有何勞於我？」武侯超然不對。</p><p id="c24-p02">少焉，徐無鬼曰：「嘗語君，吾相狗也。下之質，執飽而止，是狸德也；中之質，若視日；上之質，若亡其一。吾相狗，又不若吾相馬也。吾相馬，直者中繩，曲者中鉤，方者中矩，圓者中規，是國馬也，而未若天下馬也。天下馬有成材，若卹若失，若喪其一，若是者，超軼絕塵，不知其所。」武侯大悅而笑。</p><p id="c24-p03">徐無鬼出，女商曰：「先生獨何以說吾君乎？吾所以說吾君者，橫說之則以《詩》、《書》、《禮》、《樂》，從說之則以金板、六弢，奉事而大有功者不可為數，而吾君未嘗啟齒。今先生何以說吾君，使吾君說若此乎？」徐無鬼曰：「吾直告之吾相狗馬耳。」女商曰：「若是乎」？曰：「子不聞夫越之流人乎？去國數日，見其所知而喜；去國旬月，見其所嘗見於國中者喜；及期年也，見似人者而喜矣。不亦去人滋久，思人滋深乎！夫逃虛空者，藜、藋柱乎鼪、鼬之逕，踉位其空，聞人足音跫然而喜矣，而況乎兄弟親戚之謦欬其側者乎！<mark class="quoted-phrase">久矣夫！莫以真人之言謦欬吾君之側乎！</mark>」</p></blockquote>
@@ -1788,6 +1871,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="徐无鬼篇内导航"><a href="#c23">← 庚桑楚</a><a href="#top">返回书首</a><a href="#c25">则阳 →</a></nav></article>
 <article class="chapter" id="c25" data-names="则阳 則陽" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 25 篇</div><h3>则阳</h3><p class="overview">篇名来自求见楚王的则阳。楚地人物、蜗角争国与“大公调”数番问答，分别从声名、视野与万物生成考察局部和整体。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/ze-yang/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c25"><h4 id="intent-c25"><span>本篇立意</span> 让局部有位置，同时不被局部锁住</h4><p>蜗角之说把愤怒的魏王放回四方无穷，柏矩却反过来缩近到受刑者身上，追究聚财立名带给具体人的风险。若只有第一步，什么都可缩作不足计的小事，第二步让缩小的事重新以当事人自己的尺度显露重量。大公调说丘里“合异以为同，散同以为异”，给这往返以语言上的说明。多数生活合成一个风俗，总名可用，落到个别人仍须容得下其不齐。篇末既不坐实主使，也不断绝追问，留下整体与局部继续相照的能力。</p><p class="intent-links"><a href="#c25-s02">蜗角上的两国</a> · <a href="#c25-s03">陆沉者、耕田与蘧伯玉自新</a> · <a href="#c25-s04">灵公之谥与丘里之言</a> · <a href="#c25-s05">或使、莫为与言默</a></p></section>
 <section class="section" id="c25-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 7 段">01–07</span>则阳求见、圣人与环中</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c25-p01">則陽游於楚，夷節言之於王，王未之見，夷節歸。彭陽見王果曰：「夫子何不譚我於王？」王果曰：「我不若公閱休。」彭陽曰：「公閱休奚為者邪？」曰：「冬則擉鱉於江，夏則休乎山樊。有過而問者，曰：『此予宅也。』夫夷節已不能，而況我乎！吾又不若夷節。夫夷節之為人也，無德而有知，不自許，以之神其交，固顛冥乎富貴之地，非相助以德，相助消也。夫凍者假衣於春，暍者反冬乎冷風。夫楚王之為人也，形尊而嚴，其於罪也，無赦如虎，非夫佞人、正德，其孰能橈焉！故聖人，其窮也使家人忘其貧，其達也使王公忘其爵祿而化卑。其於物也，與之為娛矣；其於人也，樂物之通而保己焉。故或不言而飲人以和，與人並立而使人化。父子之宜，彼其乎歸居，而一閒其所施。其於人心者，若是其遠也。故曰待公閱休。」</p><p id="c25-p02">聖人達綢繆，周盡一體矣，而不知其然，性也。復命搖作而以天為師，人則從而命之也。憂乎知而所行恆無幾時，其有止也若之何？</p><p id="c25-p03">生而美者，人與之鑑，不告則不知其美於人也。若知之，若不知之，若聞之，若不聞之，其可喜也終無已，人之好之亦無已，性也。聖人之愛人也，人與之名，不告則不知其愛人也。若知之，若不知之，若聞之，若不聞之，其愛人也終無已，人之安之亦無已，性也。</p><p id="c25-p04">舊國舊都，望之暢然；雖使丘陵草木之緡，入之者十九，猶之暢然。況見見聞聞者也？以十仞之臺縣眾閒者也！</p><p id="c25-p05">冉相氏得其環中以隨成，與物無終無始，無幾無時日。與物化者，一不化者也，闔嘗舍之！夫師天而不得師天，與物皆殉，其以為事也若之何？夫聖人未始有天，未始有人，未始有始，未始有物，<mark class="quoted-phrase">與世偕行而不替</mark>，所行之備而不洫，其合之也若之何？</p><p id="c25-p06">湯得其司御門尹登恆為之傅之，從師而不囿，得其隨成；為之司其名之名，嬴法得其兩見。仲尼之盡慮，為之傅之。</p><p id="c25-p07">容成氏曰：「除日無歲，無內無外。」</p></blockquote>
@@ -1846,6 +1930,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="则阳篇内导航"><a href="#c24">← 徐无鬼</a><a href="#top">返回书首</a><a href="#c26">外物 →</a></nav></article>
 <article class="chapter" id="c26" data-names="外物 外物" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 26 篇</div><h3>外物</h3><p class="overview">“外物不可必”是开篇线索，善行、神知和才辩都未必能换来预期结果。篇末转入语言之用，留下得鱼忘筌的譬喻。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/what-comes-from-without/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c26"><h4 id="intent-c26"><span>本篇立意</span> 在外物不可必时，重新辨认什么仍有用</h4><p>忠孝未必如愿、神龟逃不脱捕鱼网，都是行动质量与外部回报分离的例子。鲋鱼的当下需要比未来巨量的救济切要，任公子又说明真正的长程事业可有忍耐的一面。相邻两鱼故事互相校准，使人先问时间与尺度再谈志向。“足下之地”进而显示背景本身常有作用，“得意忘言”也将语言摆回支持理解的地位。篇中始终在寻找支撑行动的条件，而没有教人只因结果难求就交出自己可作的判断。</p><p class="intent-links"><a href="#c26-s01">外物不可必与利害相摩</a> · <a href="#c26-s02">涸辙之鲋与任公子钓鱼</a> · <a href="#c26-s04">神龟托梦仍遭网</a> · <a href="#c26-s05">脚下所立与可游之心</a> · <a href="#c26-s06">自发生长、效仿与得意忘言</a></p></section>
 <section class="section" id="c26-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>外物不可必与利害相摩</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c26-p01">外物不可必，故龍逢誅，比干戮，箕子狂，惡來死，桀、紂亡。<mark class="quoted-phrase">人主莫不欲其臣之忠，而忠未必信</mark>，故伍員流於江，萇弘死於蜀，藏其血三年，化而為碧。人親莫不欲其子之孝，而孝未必愛，故孝己憂而曾參悲。</p><p id="c26-p02">木與木相摩則然，金與火相守則流。陰陽錯行，則天地大絯，於是乎有雷有霆，水中有火，乃焚大槐。有甚憂兩陷而無所逃，螴蜳不得成，心若縣於天地之間，慰睯沈屯，利害相摩，生火甚多，眾人焚和。月固不勝火，於是乎有僓然而道盡。</p></blockquote>
@@ -1915,6 +2000,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="外物篇内导航"><a href="#c25">← 则阳</a><a href="#top">返回书首</a><a href="#c27">寓言 →</a></nav></article>
 <article class="chapter" id="c27" data-names="寓言 寓言" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 27 篇</div><h3>寓言</h3><p class="overview">开头自述寓言、重言、卮言三种说话方式，继而以孔子、曾子、影和阳子居的变化示范话语如何随处境转移。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/metaphorical-language/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c27"><h4 id="intent-c27"><span>本篇立意</span> 为活的判断寻找仍可再说的语言</h4><p>父亲说儿子的好，听者听见的是偏爱。借外论之使判断容易被重听一遍，重言能借已有声誉，又可能凝成仅因年长便须相信的权威。卮言接在这里日出，比较接近能随局面而出现的新说法。孔子六十而六十化与曾子因可否养亲而变喜悲给它充入内容。我们若把一句顿悟留下作永远的通行说法，它也可能变成此篇要卸去的成心。活的语言因而有难处，既可安放当时确有的分际，又随时能够被后来经验校验。</p><p class="intent-links"><a href="#c27-s01">寓言、重言、卮言</a> · <a href="#c27-s02">六十而六十化与两次出仕</a> · <a href="#c27-s03">生死之问与众罔两问影</a> · <a href="#c27-s04">阳子居去矜</a></p></section>
 <section class="section" id="c27-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>寓言、重言、卮言</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c27-p01">寓言十九，重言十七，卮言日出，和以天倪。寓言十九，藉外論之。親父不為其子媒。親父譽之，不若非其父者也；非吾罪也，人之罪也。與己同則應，不與己同則反，同於己為是之，異於己為非之。重言十七，所以已言也，是為耆艾。年先矣，而無經緯本末以期年耆者，是非先也。人而無以先人，無人道也；人而無人道，是之謂陳人。</p><p id="c27-p02">卮言日出，和以天倪，因以曼衍，所以窮年。不言則齊，齊與言不齊，言與齊不齊也，故曰無言。言無言，終身言，未嘗言；終身不言，未嘗不言。<mark class="quoted-phrase">有自也而可，有自也而不可</mark>；有自也而然，有自也而不然。惡乎然？然於然。惡乎不然？不然於不然。惡乎可？可於可。惡乎不可？不可於不可。物固有所然，物固有所可，無物不然，無物不可。非卮言日出，和以天倪，孰得其久！萬物皆種也，以不同形相禪，始卒若環，莫得其倫，是謂天均。天均者，天倪也。</p></blockquote>
@@ -1962,6 +2048,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="寓言篇内导航"><a href="#c26">← 外物</a><a href="#top">返回书首</a><a href="#c28">让王 →</a></nav></article>
 <article class="chapter" id="c28" data-names="让王 讓王" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 28 篇</div><h3>让王</h3><p class="overview">借辞位、避禄与穷达故事反复权衡天下、名节和性命。其中既有人避开危险，也有人舍生守节，显示诸篇对这些选择留有不同判断。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/kings-who-have-wished-to-resign/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c28"><h4 id="intent-c28"><span>本篇立意</span> 把天下放回性命和志节的轻重中</h4><p>篇中多数人物欲拒尊位，拒绝的依据却各有实际起点：一双手、没有可领的功、还想养亲，或者不愿在不义的事情上享利。这样写，天下再重，也须依具体生命的目的与可承受的代价裁量。结尾肯定伯夷叔齐守志而死，正需要连上前面的尊生来重问，单有存活与以何种方式生活能否相合。《盗跖》对此提出相反判断，读者既可以看到性命之重，也须面对有时会改变此轻重的承诺。</p><p class="intent-links"><a href="#c28-s02">大王去邠、王子搜出穴与子华子论重</a> · <a href="#c28-s03">颜阖避使、列子拒粟与屠羊说让赏</a> · <a href="#c28-s04">原宪、曾子、颜回与公子牟</a> · <a href="#c28-s06">拒禅赴水与伯夷叔齐</a></p></section>
 <section class="section" id="c28-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 4 段">01–04</span>许由、子州、善卷与石户之农</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c28-p01">堯以天下讓許由，許由不受。又讓於子州支父，子州支父曰：「以為我天子，猶之可也。雖然，我適有幽憂之病，方且治之，未暇治天下也。」夫天下至重也，而不以害其生，又況他物乎！<mark class="quoted-phrase">唯無以天下為者，可以託天下也</mark>。</p><p id="c28-p02">舜讓天下於子州支伯，子州支伯曰：「予適有幽憂之病，方且治之，未暇治天下也。」故天下大器也，而不以易生，此有道者之所以異乎俗者也。</p><p id="c28-p03">舜以天下讓善卷，善卷曰：「余立於宇宙之中，冬日衣皮毛，夏日衣葛絺；春耕種，形足以勞動；秋收斂，身足以休息；日出而作，日入而息，逍遙於天地之間而心意自得。吾何以天下為哉？悲夫！子之不知余也！」遂不受。於是去而入深山，莫知其處。</p><p id="c28-p04">舜以天下讓其友石戶之農，石戶之農曰：「捲捲乎后之為人，葆力之士也。」以舜之德為未至也，於是夫負妻戴，攜子以入於海，終身不反也。</p></blockquote>
@@ -2031,6 +2118,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="让王篇内导航"><a href="#c27">← 寓言</a><a href="#top">返回书首</a><a href="#c29">盗跖 →</a></nav></article>
 <article class="chapter" id="c29" data-names="盗跖 盜跖" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 29 篇</div><h3>盗跖</h3><p class="overview">全篇先写孔子游说盗跖失败，再写子张与满苟得、无足与知和辩论。各方反复把功名、道德与性命置于冲突处。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/robber-zhi/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c29"><h4 id="intent-c29"><span>本篇立意</span> 让最难被驳倒的一方也接受反驳</h4><p>孔子拿声名和封国劝罢兵，盗跖就问名利之说有何道德优先，可以让一个自称反暴的人支配他。后两场论辩又把名节的代价和富有的代价一并翻出来，让盗跖一方所主的享生也遭遇过度积财之害。篇头保留其暴行，篇末逐项计算贪财者的困累，读者便不能只从被批评者受辱得到快意。可取的追问在于，德名、富贵和顺欲都须交代它们怎样影响自己及别人能否生活，谁也不能靠颠倒称谓轻易免审。</p><p class="intent-links"><a href="#c29-s01">孔子见盗跖与三德之说</a> · <a href="#c29-s02">盗跖翻说圣王之功</a> · <a href="#c29-s04">子张和满苟得辩行</a> · <a href="#c29-s05">无足和知和辩财</a></p></section>
 <section class="section" id="c29-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 5 段">01–05</span>孔子见盗跖与三德之说</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c29-p01">孔子與柳下季為友。柳下季之弟名曰盜跖。盜跖從卒九千人，橫行天下，侵暴諸侯，穴室樞戶，驅人牛馬，取人婦女，貪得忘親，不顧父母兄弟，不祭先祖。所過之邑，大國守城，小國入保，萬民苦之。</p><p id="c29-p02">孔子謂柳下季曰：「夫為人父者，必能詔其子；為人兄者，必能教其弟。若父不能詔其子，兄不能教其弟，則無貴父子兄弟之親矣。今先生，世之才士也，弟為盜跖，為天下害，而弗能教也，丘竊為先生羞之。丘請為先生往說之。」柳下季曰：「先生言『為人父者必能詔其子，為人兄者必能教其弟』，若子不聽父之詔，弟不受兄之教，雖今先生之辯，將奈之何哉？且跖之為人也，心如涌泉，意如飄風，強足以距敵，辯足以飾非，順其心則喜，逆其心則怒，易辱人以言。先生必無往。」</p><p id="c29-p03">孔子不聽，顏回為御，子貢為右，往見盜跖。盜跖乃方休卒徒太山之陽，膾人肝而餔之。孔子下車而前，見謁者曰：「魯人孔丘，聞將軍高義，敬再拜謁者。」謁者入通，盜跖聞之大怒，目如明星，髮上指冠，曰：「此夫魯國之巧偽人孔丘非邪？為我告之：『爾作言造語，妄稱文、武，冠枝木之冠，帶死牛之脅，多辭繆說，不耕而食，不織而衣，搖脣鼓舌，擅生是非，以迷天下之主，使天下學士不反其本，妄作孝弟而儌倖於封侯富貴者也。子之罪大極重，疾走歸！不然，我將以子肝益晝餔之膳。』」</p><p id="c29-p04">孔子復通曰：「丘得幸於季，願望履幕下。」謁者復通，盜跖曰：「使來前！」孔子趨而進，避席反走，再拜盜跖。盜跖大怒，兩展其足，案劍瞋目，聲如乳虎，曰：「丘來前！若所言，順吾意則生，逆吾心則死。」</p><p id="c29-p05">孔子曰：「丘聞之，凡天下有三德：生而長大，美好無雙，少長貴賤見而皆說之，此上德也；知維天地，能辯諸物，此中德也；勇悍果敢，聚眾率兵，此下德也。<mark class="quoted-phrase">凡人有此一德者，足以南面稱孤矣</mark>。今將軍兼此三者，身長八尺二寸，面目有光，脣如激丹，齒如齊貝，音中黃鐘，而名曰盜跖，丘竊為將軍恥不取焉。將軍有意聽臣，臣請南使吳、越，北使齊、魯，東使宋、衛，西使晉、楚，使為將軍造大城數百里，立數十萬戶之邑，尊將軍為諸侯，與天下更始，罷兵休卒，收養昆弟，共祭先祖。此聖人才士之行，而天下之願也。」</p></blockquote>
@@ -2089,6 +2177,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="盗跖篇内导航"><a href="#c28">← 让王</a><a href="#top">返回书首</a><a href="#c30">说剑 →</a></nav></article>
 <article class="chapter" id="c30" data-names="说剑 說劍" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 30 篇</div><h3>说剑</h3><p class="overview">赵王喜观剑士搏击，庄子以天子、诸侯、庶人三剑的譬喻使他回看居一国之君应顾及的事。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/delight-in-the-sword-fight/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c30"><h4 id="intent-c30"><span>本篇立意</span> 说服能不能改变君王眼中的“本事”</h4><p>庄子把赵王熟悉的剑留在言词中，却逐次替换剑的材质和所能达成之事。三剑的说服力正来自君王能够辨认共同的形状，又亲自听见应当由君位衡量的目标已经改变。此篇还有令人不安的部分，庄子尚未开说，剑士已在比试中死伤。他劝得王止剑之后，依附王爱好的人也留下严酷结局。因而篇的立意可以深读为：改变一个人对权力或技艺的理解足以制止眼前行动，其成效还须合并本来被这套赏罚驱动的人所承受的后果来算。</p><p class="intent-links"><a href="#c30-s01">太子求见与预设期待</a> · <a href="#c30-s02">从天子剑到诸侯剑</a> · <a href="#c30-s03">庶人剑与赵王安坐</a></p></section>
 <section class="section" id="c30-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 3 段">01–03</span>太子求见与预设期待</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c30-p01">昔趙文王喜劍，劍士夾門而客三千餘人，日夜相擊於前，死傷者歲百餘人，好之不厭。如是三年，國衰，諸侯謀之。太子悝患之，募左右曰：「孰能說王之意止劍士者，賜之千金。」左右曰：「莊子當能。」</p><p id="c30-p02">太子乃使人以千金奉莊子。莊子弗受，與使者俱往見太子曰：「太子何以教周，賜周千金？」太子曰：「聞夫子明聖，謹奉千金以幣從者。夫子弗受，悝尚何敢言！」莊子曰：「聞太子所欲用周者，欲絕王之喜好也。使臣上說大王而逆王意，下不當太子，則身刑而死，周尚安所事金乎！使臣上說大王，下當太子，趙國何求而不得也？」太子曰：「然。吾王所見，唯劍士也。」莊子曰：「諾。周善為劍。」太子曰：「然吾王所見劍士，皆蓬頭、突鬢、垂冠，曼胡之纓，短後之衣，嗔目而語難，王乃說之。今夫子必儒服而見王，事必大逆。」莊子曰：「請治劍服。」治劍服三日，乃見太子。太子乃與見王，王脫白刃待之。</p><p id="c30-p03">莊子入殿門不趨，見王不拜。王曰：「子欲何以教寡人，使太子先？」曰：「<mark class="quoted-phrase">臣聞大王喜劍，故以劍見王</mark>。」王曰：「子之劍何能禁制？」曰：「臣之劍，十步一人，千里不留行。」王大悅之，曰：「天下無敵矣。」莊子曰：「夫為劍者，示之以虛，開之以利，後之以發，先之以至。願得試之。」王曰：「夫子休就舍，待命令設戲請夫子。」王乃校劍士七日，死傷者六十餘人，得五六人，使奉劍於殿下，乃召莊子。王曰：「今日試使士敦劍。」莊子曰：「望之久矣。」王曰：「夫子所御杖，長短何如？」曰：「臣之所奉皆可。然臣有三劍，唯王所用，請先言而後試。」</p></blockquote>
@@ -2125,6 +2214,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="说剑篇内导航"><a href="#c29">← 盗跖</a><a href="#top">返回书首</a><a href="#c31">渔父 →</a></nav></article>
 <article class="chapter" id="c31" data-names="渔父 漁父" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 31 篇</div><h3>渔父</h3><p class="overview">在杏坛听琴的渔父反过来教孔子，以八疵、四患和“精诚之至”讨论日常行为与如何守真。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/old-fisherman/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c31"><h4 id="intent-c31"><span>本篇立意</span> 用真情衡量仪式，也用恰当行动检验真情</h4><p>渔父质问孔子用一人之心管礼乐人伦，转以逐影脚印反问为何越忙越多缠累。论真一节把强哭、强怒、强亲与真正的感发相对，为礼仪保留一个活的凭据。末了孔子对渔父格外谦敬，而对诸侯未必如此，表明礼的用法也能依当事人是否有可尊之实而改变。篇中将真推进到待人场面，须说明所感为何及于别人，也须说明出自真心的礼敬如何不被身份先行框定。</p><p class="intent-links"><a href="#c31-s01">杏坛初遇与虚心请教</a> · <a href="#c31-s02">八疵四患与反修其身</a> · <a href="#c31-s03">精诚之至与礼俗</a> · <a href="#c31-s04">渔父离去与孔子敬道</a></p></section>
 <section class="section" id="c31-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 2 段">01–02</span>杏坛初遇与虚心请教</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c31-p01">孔子遊乎緇帷之林，休坐乎杏壇之上。弟子讀書，孔子絃歌鼓琴，奏曲未半。有漁父者下船而來，須眉交白，被髮揄袂，行原以上，距陸而止，左手據膝，右手持頤以聽。曲終而招子貢、子路，二人俱對。客指孔子曰：「彼何為者也？」子路對曰：「魯之君子也。」客問其族。子路對曰：「族孔氏。」客曰：「孔氏者何治也？」子路未應，子貢對曰：「孔氏者，性服忠信，身行仁義，飾禮樂，選人倫，上以忠於世主，下以化於齊民，將以利天下。此孔氏之所治也。」又問曰：「有土之君與？」子貢曰：「非也。」「侯王之佐與？」子貢曰：「非也。」客乃笑而還行，言曰：「仁則仁矣，恐不免其身，<mark class="quoted-phrase">苦心勞形以危其真</mark>。嗚乎，遠哉其分於道也。」</p><p id="c31-p02">子貢還，報孔子。孔子推琴而起曰：「其聖人與！」乃下求之，至於澤畔，方將杖拏而引其船，顧見孔子，還鄉而立。孔子反走，再拜而進。客曰：「子將何求？」孔子曰：「曩者先生有緒言而去，丘不肖，未知所謂，竊待於下風，幸聞咳唾之音，以卒相丘也！」客曰：「嘻！甚矣子之好學也！」孔子再拜而起曰：「丘少而修學，以至於今，六十九歲矣，無所得聞至教，敢不虛心！」</p></blockquote>
@@ -2172,6 +2262,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="渔父篇内导航"><a href="#c30">← 说剑</a><a href="#top">返回书首</a><a href="#c32">列御寇 →</a></nav></article>
 <article class="chapter" id="c32" data-names="列御寇 列禦寇 列御寇 列禦寇" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 32 篇</div><h3>列御寇</h3><p class="overview">列御寇的惊惧引出声名如何招人追随，后面连缀知人、受禄、求用与临死故事，从多处衡量人对外物的依附。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/lie-yu-kou/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c32"><h4 id="intent-c32"><span>本篇立意</span> 把可夸耀的所得放到它所引来的事情中看</h4><p>五浆先馈和户外满屦本可称作人格感召，篇中却沿其来势追问，会不会接着使人备受任用、考功与声名的牵制。珠下有骊龙、文绣牛将入太庙，则先把赏赐的另一端陈出。到了葬身一节，庄子连厚葬所优护的是谁也重新计算。世人视所得贵重，常因只计算施受的一刻。这篇的视野从最初被人顾盼扩展到以后能否退出，最后甚至问一生已止后，还要不要由生者的得失表重新计算它。</p><p class="intent-links"><a href="#c32-s01">十浆五馈与门外满屦</a> · <a href="#c32-s03">曹商得车、为政与内外之刑</a> · <a href="#c32-s05">骊龙颔珠与牺牛辞聘</a> · <a href="#c32-s06">天地为棺椁与末段之明</a></p></section>
 <section class="section" id="c32-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 3 段">01–03</span>十浆五馈与门外满屦</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c32-p01">列御寇之齊，中道而反，遇伯昏瞀人。伯昏瞀人曰：「奚方而反？」曰：「吾驚焉。」曰：「惡乎驚？」曰：「吾嘗食於十漿，而五漿先饋。」伯昏瞀人曰：「若是，則汝何為驚已？」曰：「夫內誠不解，形諜成光，以外鎮人心，使人輕乎貴老，而齏其所患。夫漿特為食羹之貨，多餘之贏，其為利也薄，其為權也輕，而猶若是，而況於萬乘之主乎！身勞於國而知盡於事，彼將任我以事而效我以功，吾是以驚。」伯昏瞀人曰：「善哉觀乎！汝處已，人將保汝矣。」</p><p id="c32-p02">無幾何而往，則戶外之屨滿矣。伯昏瞀人北面而立，敦杖蹙之乎頤，立有間，不言而出。賓者以告列子，列子提屨，跣而走，暨乎門，曰：「先生既來，曾不發藥乎？」曰：「已矣！吾固告汝曰『人將保汝』，果保汝矣。<mark class="quoted-phrase">非汝能使人保汝，而汝不能使人無保汝也</mark>，而焉用之感豫出異也！必且有感，搖而本才，又無謂也。與汝遊者，又莫汝告也，彼所小言，盡人毒也。莫覺莫悟，何相孰也！巧者勞而知者憂，無能者無所求，飽食而敖遊，汎若不繫之舟，虛而敖遊者也。」</p><p id="c32-p03">鄭人緩也呻吟裘氏之地。祗三年而緩為儒，潤河九里，澤及三族，使其弟墨。儒、墨相與辯，其父助翟。十年而緩自殺。其父夢之，曰：「使而子為墨者，予也。闔胡嘗視其良，既為秋柏之實矣！」夫造物者之報人也，不報其人而報其人之天。彼故使彼。夫人以己為有以異於人，以賤其親，齊人之井，飲者相捽也。故曰：「今之世皆緩也。」自是，有德者以不知也，而況有道者乎！古者謂之遁天之刑。</p></blockquote>
@@ -2241,6 +2332,7 @@ h1,h2,h3,h4{line-height:1.35}
 <nav class="chapter-nav" aria-label="列御寇篇内导航"><a href="#c31">← 渔父</a><a href="#top">返回书首</a><a href="#c33">天下 →</a></nav></article>
 <article class="chapter" id="c33" data-names="天下 天下" tabindex="-1">
 <header class="chapter-header"><div class="ordinal">杂篇 · 第 33 篇</div><h3>天下</h3><p class="overview">全书末篇回顾诸家，以“道术将为天下裂”统摄。每家都可能触及一端，文章逐一衡量所得与所偏，并把庄周也放入这幅图景中。</p><a class="chapter-source" href="https://ctext.org/zhuangzi/tian-xia/zh">核对本篇原文</a></header>
+<section class="chapter-intent" aria-labelledby="intent-c33"><h4 id="intent-c33"><span>本篇立意</span> 在百家各明一端之后，仍问这些所长如何相通</h4><p>篇首以耳目鼻口各有所明比众学，以不同职事及老弱皆养画出整体。整体之大使它容得下兼爱的急、止斗的效、守虚的长，也使批评能够指向任一才能何时走得过了。《天下》赞庄周又谓未尽，最后对惠施的口谈叹其追响不止，等于让作者自家也受全不全、通不通的检验。眼光的高远到这里有一项困难的实践，承认不同的说法各有真实所见，同时继续考究所见到的部分如何回应未见的部分。</p><p class="intent-links"><a href="#c33-s01">道术无所不在与百家各明一端</a> · <a href="#c33-s02">墨者济急与苦行之限</a> · <a href="#c33-s06">庄周的三言与万物之化</a> · <a href="#c33-s07">惠施历物与名辩的限度</a></p></section>
 <section class="section" id="c33-s01" tabindex="-1">
 <h4><span aria-label="第 1 至 4 段">01–04</span>道术无所不在与百家各明一端</h4>
 <blockquote class="original" lang="zh-Hant"><p id="c33-p01">天下之治方術者多矣，皆以其有為不可加矣。古之所謂道術者，果惡乎在？曰：「無乎不在。」曰：「神何由降？明何由出？」「聖有所生，王有所成，皆原於一。」</p><p id="c33-p02">不離於宗，謂之天人。不離於精，謂之神人。不離於真，謂之至人。以天為宗，以德為本，以道為門，兆於變化，謂之聖人。以仁為恩，以義為理，以禮為行，以樂為和，薰然慈仁，謂之君子。以法為分，以名為表，以參為驗，以稽為決，其數一二三四是也。百官以此相齒，以事為常，以衣食為主，蕃息畜藏，老弱孤寡為意，皆有以養，民之理也。</p><p id="c33-p03">古之人其備乎！配神明，醇天地，育萬物，和天下，澤及百姓，明於本數，係於末度，六通四辟，小大精粗，其運無乎不在。其明而在數度者，舊法世傳之史尚多有之。其在於《詩》、《書》、《禮》、《樂》者，鄒、魯之士、搢紳先生多能明之。《詩》以道志，《書》以道事，《禮》以道行，《樂》以道和，《易》以道陰陽，《春秋》以道名分。其數散於天下而設於中國者，百家之學時或稱而道之。</p><p id="c33-p04">天下大亂，賢聖不明，道德不一，天下多得一察焉以自好。譬如耳目鼻口，皆有所明，不能相通。猶<mark class="quoted-phrase">百家眾技也，皆有所長，時有所用</mark>。雖然，不該不遍，一曲之士也。判天地之美，析萬物之理，察古人之全，寡能備於天地之美，稱神明之容。是故內聖外王之道，闇而不明，鬱而不發，天下之人各為其所欲焉以自為方。悲夫！百家往而不反，必不合矣。後世之學者，不幸不見天地之純，古人之大體，道術將為天下裂。</p></blockquote>
@@ -2395,7 +2487,7 @@ h1,h2,h3,h4{line-height:1.35}
   for (const chapter of document.querySelectorAll('.chapter')) {
     const name = chapter.querySelector('h3').textContent;
     const title = chapter.dataset.names;
-    entries.push({ id: chapter.id, label: name, body: normalize(title + chapter.querySelector('.overview').textContent) });
+    entries.push({ id: chapter.id, label: name, body: normalize(title + chapter.querySelector('.overview').textContent + chapter.querySelector('.chapter-intent').textContent) });
     for (const section of chapter.querySelectorAll('.section')) {
       entries.push({
         id: section.id,
@@ -2404,10 +2496,10 @@ h1,h2,h3,h4{line-height:1.35}
       });
     }
   }
-  for (const theme of document.querySelectorAll('.theme')) {
+  for (const theme of document.querySelectorAll('.theme, .intent-essay')) {
     entries.push({
       id: theme.id,
-      label: '专题对读 · ' + theme.querySelector('h3').textContent,
+      label: (theme.classList.contains('intent-essay') ? '全书立意 · ' : '专题对读 · ') + theme.querySelector('h3').textContent,
       body: normalize(theme.textContent)
     });
   }
